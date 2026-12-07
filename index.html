@@ -164,7 +164,7 @@ const tr=(cells,attr='')=>`<tr ${attr}>${cells.map(c=>`<td>${c??''}</td>`).join(
 const nval=v=>v===''||v==null?null:Number(v);
 function cards(){
   const c=[['phieu','Phiếu tự đánh giá của tôi']];
-  if(has('to_truong','to_pho','bgh'))c.push(['chot','Tổ kiểm tra, chốt điểm']);
+  if(has('to_truong'))c.push(['chot','Tổ kiểm tra, chốt điểm']);
   if(has('thi_dua','to_truong','to_pho'))c.push(['nk','Nhật ký thi đua']);
   if(has('thi_dua','quan_tri'))c.push(['lop','Thi đua lớp']);
   return c;
@@ -222,7 +222,7 @@ async function savePhieu(send){
 }
 
 /* ----- Thẻ chốt ----- */
-const teachers=()=>D.vc.filter(p=>p.dang_lam&&p.doi_tuong==='Giáo viên'&&(has('bgh')||p.to_cm===S.me.to_cm));
+const teachers=()=>D.vc.filter(p=>p.dang_lam&&p.doi_tuong==='Giáo viên'&&p.to_cm===S.me.to_cm);
 function formChot(){
   const t=S.month,m=S.pick;
   const head=`<h2>Kiểm tra, chốt điểm – Tháng ${t.slice(1)}</h2><label>Giáo viên${sel('pick',teachers().map(p=>[p.ma_vc,`${p.ho_ten} (${p.ma_vc})${chotOf(p.ma_vc,t)?.da_chot?' ✔':phieuOf(p.ma_vc,t)?.da_gui?' • đã gửi':''}`]),m,'id="pick"')}</label>`;
@@ -327,7 +327,7 @@ function vThang(){
   const t=S.month;
   return `<h2>Đánh giá tháng ${t.slice(1)}</h2><input class="find" placeholder="Tìm họ tên, tổ…">`+table(['Mã','Họ tên','Tổ','Trạng thái','Tự nhận','Chính thức'],active().map(p=>{
     const ph=phieuOf(p.ma_vc,t),s=ph?evalPhieu(p,ph.du_lieu,t):null,o=official(p.ma_vc,t);
-    return tr([p.ma_vc,esc(p.ho_ten),esc(p.to_cm),stateOf(p,t),s?s.total:'',o?`<b>${o.total}</b>`:''],p.doi_tuong==='Giáo viên'&&has('to_truong','to_pho','bgh')?`data-pick="${p.ma_vc}" class="click"`:'')}));
+    return tr([p.ma_vc,esc(p.ho_ten),esc(p.to_cm),stateOf(p,t),s?s.total:'',o?`<b>${o.total}</b>`:''],has('to_truong')&&p.doi_tuong==='Giáo viên'&&p.to_cm===S.me.to_cm?`data-pick="${p.ma_vc}" class="click"`:'')}));
 }
 function yearRows(){
   const l=active(),r=annual(l.map(p=>({months:MON.map(t=>official(p.ma_vc,t)?.total??null),discipline:p.ky_luat,maternity:p.thai_san})));
