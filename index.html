@@ -119,11 +119,6 @@ function emuMonth(m,t){ // null nếu tháng chưa theo dõi
   D.log.forEach(r=>{const c=DM[r.ma_loi];if(r.ma_vc===m&&r.thang===t&&c?.nhom==='Trừ tháng'&&c.tc)by[c.tc-1]+=logPts(r)});
   return emulationMonth(by,chotOf(m,t)?.da_chot?dossierOf(m,t).grade:null);
 }
-function ceiling(m,t){ // mức cao nhất N01, N02 theo hồ sơ (PL6) và thi đua tháng (PL1) – đề xuất
-  const h=dossierOf(m,t), lv=s=>+[...CAT.tran].reverse().find(x=>s>=x[0])[1][1];
-  const e=emuMonth(m,t), td=e==null?1:{A:1,B:2,C:3,D:4}[emulationGrade(e)];
-  return {h,e,n01:Math.max(lv(round(h.khbd*100/60)),td),n02:h.cn==null?null:Math.max(lv(h.cn*100/40),td)};
-}
 function official(m,t){ // điểm được tính vào năm học
   const p=person(m),ph=phieuOf(m,t); if(!ph)return null;
   if(p.doi_tuong==='Giáo viên'){const c=chotOf(m,t);if(!c?.da_chot)return null;
@@ -251,23 +246,21 @@ function readChot(){
 function calcChot(){
   const m=S.pick,t=S.month,p=person(m),d=phieuOf(m,t).du_lieu,x=readChot();
   const r=teacher({a:d.a||[],q:d.q||[],m:d.m||[],role:p.chuc_vu,aChot:x.a_chot,chot:x.muc_chot.l});
-  const old=D.chot, cur=chotOf(m,t); D.chot=old.filter(c=>c!==cur).concat([{...x,ma_vc:m,thang:t,da_chot:true}]);
-  const k=ceiling(m,t); D.chot=old;
-  const eff=i=>+(String(x.muc_chot.l[i]||d.m?.[i]||'')[1]);
-  const over=eff(0)<k.n01||(k.n02!=null&&eff(1)<k.n02);
-  return {x,r,k,over};
+  const h=dossier(x.loi,num(d.q?.[1])>0);
+  const old=D.chot,cur=chotOf(m,t); D.chot=old.filter(c=>c!==cur).concat([{...x,ma_vc:m,thang:t,da_chot:true}]);
+  const e=emuMonth(m,t); D.chot=old;
+  return {x,r,h,e};
 }
 async function saveChot(final){
-  const {x,r,over}=calcChot();
+  const {x,r}=calcChot();
   if(x.a_chot!=null&&(x.a_chot<0||x.a_chot>30))return toast('A chốt phải từ 0 đến 30.',true);
-  if(final&&over&&!x.ly_do)return toast('Mức vượt trần hồ sơ/thi đua: hạ mức hoặc ghi lý do.',true);
   if(final&&!confirm(`Chốt ${person(S.pick).ho_ten}, tháng ${S.month.slice(1)}: ${r.total} điểm?\nSau khi chốt, giáo viên không sửa được phiếu.`))return;
   await run(sb.from('chot').upsert({ma_vc:S.pick,thang:S.month,...x,da_chot:final}).select(),final?'Đã chốt.':'Đã lưu.');
 }
 function live(){
   const e=$('#live'); if(!e)return;
   if(S.card==='phieu'){const r=evalPhieu(S.me,readPhieu(),S.month);e.innerHTML=`A <b>${r.A}</b> + B <b>${r.B}</b> = <strong>${r.total}</strong>${r.err?`<span class="warn">⚠ ${r.err}</span>`:''}`}
-  if(S.card==='chot'&&$('#fChot')){const {r,k,over}=calcChot();e.innerHTML=`Chính thức: A <b>${r.A}</b> + B <b>${r.B}</b> = <strong>${r.total}</strong><br>Hồ sơ ${k.h.score} (loại ${k.h.grade})${k.e!=null?` · Thi đua tháng ${k.e}`:''} · Mức cao nhất N01: M${k.n01}${k.n02?`, N02: M${k.n02}`:''}${over?'<span class="warn">⚠ Vượt trần – cần ghi lý do</span>':''}`}
+  if(S.card==='chot'&&$('#fChot')){const {r,h,e:td}=calcChot();e.innerHTML=`Chính thức: A <b>${r.A}</b> + B <b>${r.B}</b> = <strong>${r.total}</strong><br>Hồ sơ ${h.score} (loại ${h.grade})${td!=null?` · Thi đua tháng ${td}`:''}`}
 }
 
 /* ----- Thẻ nhật ký thi đua, lớp ----- */
