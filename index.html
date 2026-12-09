@@ -30,6 +30,7 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--in)}.mail{width:230px}
 @media print{header,#left,#tabs,.find,#toast,details,.actions{display:none!important}main{display:block;height:auto}#right{overflow:visible}.tw{overflow:visible}th,td{white-space:normal;font-size:10px;padding:2px 4px}}
 #gateBtn input{display:block;width:100%;box-sizing:border-box;margin:8px 0}#gateBtn form button{width:100%}
 .loc{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.loc select,.loc input{width:auto;flex:1;min-width:160px;margin:0}
+i.tam{color:#8a6d00;font-style:italic}
 </style></head><body>
 <div id="gate"><h2>BẮC SƠN<br>Hệ thống quản lý đánh giá viên chức</h2><p id="gateMsg">Đang tải…</p><div id="gateBtn"></div></div>
 <div id="app" hidden><header><h1>BẮC SƠN – HỆ THỐNG QUẢN LÝ ĐÁNH GIÁ VIÊN CHỨC</h1><select id="month"></select><div id="who"></div><button data-act="logout">Đăng xuất</button></header>
@@ -141,13 +142,21 @@ function emuYear(m){
 const wMonth=t=>{const b=D.cfg.ngay_bd;if(!b)return null;const [y,m,d]=String(b).slice(0,10).split('-').map(Number);return 'T'+(new Date(Date.UTC(y,m-1,d+7*(t-1))).getUTCMonth()+1)};
 const clDone=(loai,ma)=>D.cl.some(x=>x.loai===loai&&x.ma===String(ma));
 const wScore=x=>classWeek(+x.ne_nep,+x.tong_diem_ht,+x.so_tiet);
-function classMonth(l,m){const w=D.tuan.filter(x=>x.lop===l.ten&&x.so_tiet>0&&wMonth(x.tuan)===m);return w.length&&clDone('thang',m)?round(w.reduce((s,x)=>s+wScore(x),0)/w.length,3):null}
-function classYear(l){ // chỉ tính các tuần thuộc tháng đã chốt
-  const w=D.tuan.filter(x=>x.lop===l.ten&&x.so_tiet>0&&clDone('thang',wMonth(x.tuan))); if(!w.length)return null;
-  const avg=w.reduce((s,x)=>s+wScore(x),0)/w.length;
-  const sum=g=>D.log.reduce((s,r)=>s+(r.lop===l.ten&&DM[r.ma_loi]?.nhom===g?logPts(r):0),0);
-  return {n:w.length,avg:round(avg,3),y:round((avg*6+(sum('Lớp cộng')-sum('Lớp trừ'))/D.cfg.so_tuan)/7,3)};
+const wDay=t=>{const b=D.cfg.ngay_bd;if(!b)return null;const [y,m,d]=String(b).slice(0,10).split('-').map(Number);return Date.UTC(y,m-1,d+7*(t-1))};
+const dayOf=s=>{if(!s)return null;const [y,m,d]=String(s).slice(0,10).split('-').map(Number);return Date.UTC(y,m-1,d)};
+const wSem=t=>{const d=wDay(t),a=dayOf(D.cfg.hk1_kt),b=dayOf(D.cfg.hk2_bd);if(d==null||a==null||b==null)return null;return d<=a?1:d>=b?2:null};
+const wksOf=l=>D.tuan.filter(x=>x.lop===l.ten&&x.so_tiet>0);
+const isOff=x=>clDone('thang',wMonth(x.tuan));
+// Điểm trung bình tuần của một tập tuần: chính thức = chỉ tuần thuộc tháng đã chốt; tam = còn tuần chưa chốt
+function agg(ws){if(!ws.length)return null;const off=ws.filter(isOff),b=off.length?off:ws;return {n:b.length,avg:round(b.reduce((s,x)=>s+wScore(x),0)/b.length,3),tam:off.length<ws.length}}
+function classYear(l){
+  const g=agg(wksOf(l)); if(!g)return null;
+  const sum=k=>D.log.reduce((s,r)=>s+(r.lop===l.ten&&DM[r.ma_loi]?.nhom===k?logPts(r):0),0);
+  return {...g,y:round((g.avg*6+(sum('Lớp cộng')-sum('Lớp trừ'))/D.cfg.so_tuan)/7,3)};
 }
+const khoiOf=l=>l.ten.match(/^\d+/)?.[0]||'';
+const isGvcn=()=>D.lop.some(l=>l.gvcn===S.me.ma_vc);
+const xemLop=()=>has('thi_dua','bgh','quan_tri','chot_lop')||isGvcn();
 
 /* ---------- Dữ liệu ---------- */
 async function all(table,order){let out=[],i=0;for(;;){let q=sb.from(table).select('*').range(i,i+999);order.forEach(o=>q=q.order(o));const {data,error}=await q;if(error)throw error;out=out.concat(data);if(data.length<1000)return out;i+=1000}}
@@ -373,15 +382,55 @@ const YH=['Mã','Họ tên','Tổ',...MON,'Số tháng','Bình quân','Xếp lo�
 function vNam(){const {full,rows}=yearRows();return `<h2>Tổng hợp năm học 2026–2027</h2>${full?'':'<p class="muted">Xếp loại tạm tính: giới hạn tỉ lệ xuất sắc chỉ tính khi Ban giám hiệu tổng hợp toàn trường.</p>'}${locTo()}`+table(YH,rows.map(r=>tr(r.map(esc))))}
 const EH=['Mã','Họ tên','Tổ',...MON,'HK I','HK II','Thưởng','GVCN','Cả năm','Loại'];
 const emuRows=()=>active().filter(p=>p.doi_tuong==='Giáo viên').map(p=>{const y=emuYear(p.ma_vc);return [p.ma_vc,p.ho_ten,p.to_cm,...MON.map(t=>emuMonth(p.ma_vc,t)??''),y.h1??'',y.h2??'',y.th,y.cn,y.y??'',y.loai]});
-const classRows=()=>D.lop.filter(l=>has('thi_dua','bgh','quan_tri','chot_lop')||l.gvcn===S.me.ma_vc).map(l=>{const y=classYear(l);return [l.ten,l.gvcn?person(l.gvcn).ho_ten:'',l.nhom||'',...MON.map(m=>classMonth(l,m)??''),y?.n??'',y?.avg??'',y?.y??'',l.danh_hieu||'']});
-const CH=['Lớp','GVCN','Nhóm',...MON,'Số tuần','TB tuần','Điểm năm','Danh hiệu'];
-function vThiDua(){return `<h2>Thi đua giáo viên (Phụ lục 1)</h2><p class="muted">Tháng nào Ban giám hiệu chốt chính thức cho giáo viên nào thì tháng đó tự đưa sang đây (không cần đánh dấu tay).</p>${locTo()}${table(EH,emuRows().map(r=>tr(r.map(esc))))}<h2>Thi đua lớp</h2><p class="muted">Điểm tháng, năm chỉ tính các tuần thuộc tháng đã được chốt (Đoàn TN).</p>${table(CH,classRows().map(r=>tr(r.map(esc))),has('thi_dua','bgh','quan_tri','chot_lop')?'Chưa khai báo lớp.':'Chỉ giáo viên chủ nhiệm xem được lớp của mình.')}`}
+function lopCfg(){
+  const all=has('thi_dua','bgh','quan_tri','chot_lop'),g=isGvcn();
+  const sc=[...(g?[['own','Lớp của tôi']]:[]),['k10','Khối 10'],['k11','Khối 11'],['k12','Khối 12'],['all','Cả trường']];
+  if(!sc.some(x=>x[0]===S.lsc))S.lsc=g&&!all?'own':'all'; if(!S.lmd)S.lmd='tuan';
+  return sc;
+}
+function lopTable(){
+  lopCfg(); const mine=l=>l.gvcn===S.me.ma_vc;
+  const ls=D.lop.filter(l=>S.lsc==='own'?mine(l):S.lsc==='all'||('k'+khoiOf(l))===S.lsc).sort((x,y)=>x.ten.localeCompare(y.ten,'vi',{numeric:true}));
+  const cell=(g,f=x=>x)=>g?{v:f(g.avg??g),tam:g.tam}:{v:'',tam:false};
+  const gv=l=>l.gvcn?person(l.gvcn).ho_ten:'';
+  let head,rows;
+  const ranks=vals=>{const s=vals.filter(v=>v!=='').sort((a,b)=>b-a);return vals.map(v=>v===''?'':s.indexOf(v)+1)};
+  if(S.lmd==='tuan'){
+    const ws=[...new Set(D.tuan.filter(x=>ls.some(l=>l.ten===x.lop)).map(x=>x.tuan))].sort((a,b)=>a-b);
+    head=['Lớp','GVCN',...ws.map(t=>`Tuần ${t} (${wMonth(t)||'?'})`)];
+    rows=ls.map(l=>[l.ten,gv(l),...ws.map(t=>{const x=wksOf(l).find(z=>z.tuan===t);return x?{v:wScore(x),tam:!(clDone('tuan',t)||clDone('thang',wMonth(t)))}:{v:'',tam:false}})]);
+  }else if(S.lmd==='thang'){
+    const ms=MON.filter(m=>D.tuan.some(x=>wMonth(x.tuan)===m&&ls.some(l=>l.ten===x.lop)));
+    head=['Lớp','GVCN',...ms];
+    rows=ls.map(l=>[l.ten,gv(l),...ms.map(m=>{const g=agg(wksOf(l).filter(x=>wMonth(x.tuan)===m));return g?{v:g.avg,tam:!clDone('thang',m)}:{v:'',tam:false}})]);
+  }else if(S.lmd==='hk'){
+    head=['Lớp','GVCN','Số tuần HK I','TB tuần HK I','Hạng HK I','Số tuần HK II','TB tuần HK II','Hạng HK II'];
+    const g1=ls.map(l=>agg(wksOf(l).filter(x=>wSem(x.tuan)===1))),g2=ls.map(l=>agg(wksOf(l).filter(x=>wSem(x.tuan)===2)));
+    const r1=ranks(g1.map(g=>g?g.avg:'')),r2=ranks(g2.map(g=>g?g.avg:''));
+    rows=ls.map((l,i)=>[l.ten,gv(l),g1[i]?.n??'',g1[i]?{v:g1[i].avg,tam:g1[i].tam}:'',r1[i],g2[i]?.n??'',g2[i]?{v:g2[i].avg,tam:g2[i].tam}:'',r2[i]]);
+  }else{
+    head=['Lớp','GVCN','Nhóm','Số tuần','TB tuần','Điểm năm','Hạng','Danh hiệu'];
+    const ys=ls.map(classYear),rk=ranks(ys.map(y=>y?y.y:''));
+    rows=ls.map((l,i)=>[l.ten,gv(l),l.nhom||'',ys[i]?.n??'',ys[i]?{v:ys[i].avg,tam:ys[i].tam}:'',ys[i]?{v:ys[i].y,tam:ys[i].tam}:'',rk[i],l.danh_hieu||'']);
+  }
+  return {head,rows,sem:!D.cfg.hk1_kt||!D.cfg.hk2_bd};
+}
+const lopCell=c=>c&&typeof c==='object'?(c.tam?`<i class="tam">${c.v}*</i>`:c.v):esc(c);
+function vLop(){
+  if(!xemLop())return '<p class="muted">Chỉ giáo viên chủ nhiệm, Ban giám hiệu và người phụ trách xem được thi đua lớp.</p>';
+  const sc=lopCfg(),t=lopTable(),M=[['tuan','Theo tuần'],['thang','Theo tháng'],['hk','Theo học kỳ'],['nam','Cả năm']];
+  const o=(arr,cur)=>arr.map(x=>`<option value="${x[0]}" ${x[0]===cur?'selected':''}>${x[1]}</option>`).join('');
+  return `<h2>Thi đua lớp (Phụ lục 5)</h2><div class="loc"><select id="lsc">${o(sc,S.lsc)}</select><select id="lmd">${o(M,S.lmd)}</select></div>
+  <p class="muted">Số có dấu <i class="tam">*</i> là tạm tính: còn tuần chưa chốt tháng. Điểm chính thức chỉ tính các tuần thuộc tháng đã chốt. Hạng xếp theo điểm trong phạm vi đang xem.${S.lmd==='hk'&&t.sem?' ⚠️ Quản trị chưa khai ngày kết thúc học kỳ 1 và bắt đầu học kỳ 2 nên chưa chia được học kỳ.':''}</p>`+
+  (t.rows.length?`<div class="tw"><table><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${lopCell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="muted">Chưa có lớp trong phạm vi này.</p>');
+}
+function vThiDua(){return `<h2>Thi đua giáo viên (Phụ lục 1)</h2><p class="muted">Tháng nào Ban giám hiệu chốt chính thức cho giáo viên nào thì tháng đó tự đưa sang đây (không cần đánh dấu tay).</p>${locTo()}${table(EH,emuRows().map(r=>tr(r.map(esc))))}${vLop()}`}
 function vBaoCao(){return `<h2>Báo cáo</h2><p class="muted">Tệp CSV mở trực tiếp bằng Excel. In hoặc lưu PDF: mở mục cần in rồi bấm In.</p><div class="actions col"><button data-csv="thang">Kết quả tháng ${S.month.slice(1)} (Excel)</button><button data-csv="nam">Tổng hợp năm học (Excel)</button><button data-csv="thidua">Thi đua giáo viên (Excel)</button><button data-csv="lop">Thi đua lớp (Excel)</button><button data-act="in">In / lưu PDF trang đang xem</button></div>`}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function csv(kind){
   let h,r;
   if(kind==='thang'){h=['Mã','Họ tên','Tổ','Trạng thái','A','B','Tổng'];r=active().map(p=>{const o=official(p.ma_vc,S.month);return [p.ma_vc,p.ho_ten,p.to_cm,stateOf(p,S.month),o?.A??'',o?.B??'',o?.total??'']})}
-  if(kind==='nam'){h=YH;r=yearRows().rows} if(kind==='thidua'){h=EH;r=emuRows()} if(kind==='lop'){h=CH;r=classRows()}
+  if(kind==='nam'){h=YH;r=yearRows().rows} if(kind==='thidua'){h=EH;r=emuRows()} if(kind==='lop'){const t=lopTable();h=t.head;r=t.rows.map(x=>x.map(c=>c&&typeof c==='object'?c.v+(c.tam?'*':''):c))}
   const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
   download(`${kind}_${S.month}.csv`,'﻿'+[h,...r].map(x=>x.map(cell).join(',')).join('\r\n'),'text/csv');
 }
@@ -437,7 +486,7 @@ function vQT(){
   return `<h2>Tháng đánh giá</h2>${table(['Tháng','Có cuộc thi','Khóa'],MON.map(m=>{const t=monthOf(m);return tr([m,chk(t,'co_cuoc_thi'),chk(t,'khoa')])}))}
   <h2>Phân quyền</h2><div class="grid3">${sel('rvc',D.vc.map(p=>[p.ma_vc,`${p.ho_ten} (${p.ma_vc})`]),'','id="rvc"')}${sel('rvai',Object.entries(R),'','id="rvai"')}<button class="pri" data-act="addrole">Cấp quyền</button></div>
   ${table(['Họ tên','Quyền',''],D.vai.map(v=>tr([esc(person(v.ma_vc).ho_ten),R[v.vai],v.ma_vc===S.me.ma_vc&&v.vai==='quan_tri'?'':`<button data-unrole="${v.ma_vc}|${v.vai}">Gỡ</button>`])))}
-  <h2>Cấu hình, dữ liệu</h2><div class="grid3"><label>Ngày bắt đầu tuần 1<input id="ngbd" type="date" value="${D.cfg.ngay_bd||''}"></label><label>Ngày kết thúc năm học<input id="ngkt" type="date" value="${D.cfg.ngay_kt||''}"></label></div><p class="muted">Thi đua lớp: tuần k bắt đầu sau tuần 1 đúng 7×(k−1) ngày; tháng của tuần tính theo ngày bắt đầu tuần. Không đổi ngày sau khi đã chốt.</p><label>Số tuần xét thi đua toàn trường<input id="sotuan" type="number" min="1" value="${D.cfg.so_tuan}"></label>
+  <h2>Cấu hình, dữ liệu</h2><div class="grid3"><label>Ngày bắt đầu tuần 1<input id="ngbd" type="date" value="${D.cfg.ngay_bd||''}"></label><label>Ngày kết thúc năm học<input id="ngkt" type="date" value="${D.cfg.ngay_kt||''}"></label></div><div class="grid3"><label>Ngày kết thúc học kỳ 1<input id="hk1" type="date" value="${D.cfg.hk1_kt||''}"></label><label>Ngày bắt đầu học kỳ 2<input id="hk2" type="date" value="${D.cfg.hk2_bd||''}"></label></div><p class="muted">Thi đua lớp: tuần k bắt đầu sau tuần 1 đúng 7×(k−1) ngày; tháng của tuần tính theo ngày bắt đầu tuần. Không đổi ngày sau khi đã chốt.</p><label>Số tuần xét thi đua toàn trường<input id="sotuan" type="number" min="1" value="${D.cfg.so_tuan}"></label>
   <div class="actions"><button data-act="backup">Tải bản sao dữ liệu (.json)</button><button data-act="history">Xem nhật ký hệ thống</button></div><div id="hist"></div>`;
 }
 async function history(){const {data,error}=await sb.from('nhat_ky_he_thong').select('*').order('id',{ascending:false}).limit(100);if(error)return toast(error.message,true);
@@ -479,13 +528,15 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',async e=>{
   const x=e.target,d=x.dataset;
-  if(x.id==='locTo'){S.to=x.value;apLoc()}
+  if(x.id==='lsc'||x.id==='lmd'){S[x.id]=x.value;render()}
+  else if(x.id==='locTo'){S.to=x.value;apLoc()}
   else if(x.id==='month'){if(!leave()){x.value=S.month;return}S.dirty=false;S.month=x.value;render()}
   else if(x.id==='pick'){if(!leave()){x.value=S.pick;return}S.dirty=false;S.pick=x.value;render()}
   else if(d.mail)await setMail(d.mail,x.value);
   else if(d.flag)await run(sb.from('vien_chuc').update({[d.flag]:x.checked}).eq('ma_vc',d.m).select(),'Đã lưu.');
   else if(d.month){if(d.f==='khoa'&&!confirm(x.checked?'Khóa tháng? Không ai sửa được phiếu và điểm chốt.':'Mở khóa tháng?')){x.checked=!x.checked;return}await run(sb.from('thang').update({[d.f]:x.checked}).eq('ma',d.month).select(),'Đã lưu.')}
   else if(x.id==='ngbd'||x.id==='ngkt'){if(D.cl.length&&!confirm('Đã có tuần/tháng được chốt. Đổi ngày có thể làm lệch tháng của các tuần. Vẫn đổi?')){render();return}await run(sb.from('cau_hinh').update({[x.id==='ngbd'?'ngay_bd':'ngay_kt']:x.value||null}).eq('id',1).select(),'Đã lưu.')}
+  else if(x.id==='hk1'||x.id==='hk2')await run(sb.from('cau_hinh').update({[x.id==='hk1'?'hk1_kt':'hk2_bd']:x.value||null}).eq('id',1).select(),'Đã lưu.');
   else if(x.id==='sotuan'&&+x.value>0)await run(sb.from('cau_hinh').update({so_tuan:Math.round(+x.value)}).eq('id',1).select(),'Đã lưu.');
 });
 addEventListener('beforeunload',e=>{if(S.dirty)e.preventDefault()});
