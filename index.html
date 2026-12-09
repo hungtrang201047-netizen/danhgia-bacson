@@ -362,7 +362,7 @@ function vNS(){
   ${ed?'<details><summary>Dán nhiều Gmail một lần</summary><p class="muted">Mỗi dòng: mã VC rồi Gmail (chép 2 cột từ Excel được).</p><textarea id="bulk" rows="6" placeholder="VC04  tenthayco@gmail.com"></textarea><div class="actions"><button class="pri" data-act="bulk">Cập nhật Gmail</button></div></details>':''}
   ${ed?'<div class="actions"><button data-act="capall">Cấp mật khẩu cho người chưa có Gmail (tải danh sách)</button></div>':''}
   `+table(['Mã','Họ tên','Tổ','Chức vụ','Gmail','Đã đăng nhập',...(ed?['Mật khẩu']:[]),...(ed?['Kỷ luật','Thai sản','Đang làm']:[])],D.vc.map(p=>{const ck=f=>`<input type="checkbox" data-flag="${f}" data-m="${p.ma_vc}" ${p[f]?'checked':''}>`;
-    return tr([p.ma_vc,esc(p.ho_ten),esc(p.to_cm),esc(p.chuc_vu),ed?`<input class="mail" type="email" data-mail="${p.ma_vc}" value="${esc(p.email)}">`:esc(p.email),p.user_id?'✔':'',...(ed?[D.vai.some(v=>v.ma_vc===p.ma_vc)?'Chỉ Google':`<button data-cap="${p.ma_vc}">Cấp / đặt lại</button>`]:[]),...(ed?[ck('ky_luat'),ck('thai_san'),ck('dang_lam')]:[])])}));
+    return tr([p.ma_vc,esc(p.ho_ten),esc(p.to_cm),esc(p.chuc_vu),ed?`<input class="mail" type="email" data-mail="${p.ma_vc}" value="${esc(p.email)}">`:esc(p.email),p.user_id?'✔':'',...(ed?[D.vai.some(v=>v.ma_vc===p.ma_vc&&v.vai==='quan_tri')?'Chỉ Google':`<button data-cap="${p.ma_vc}">Cấp / đặt lại</button>`]:[]),...(ed?[ck('ky_luat'),ck('thai_san'),ck('dang_lam')]:[])])}));
 }
 async function setMail(m,v){v=v.trim().toLowerCase();if(v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return toast('Gmail không đúng dạng: '+v,true);return run(sb.from('vien_chuc').update({email:v||null}).eq('ma_vc',m).select(),'Đã lưu Gmail '+m)}
 async function bulk(){
@@ -375,7 +375,7 @@ async function bulk(){
   await load();render();toast(`Đã cập nhật ${items.length} Gmail.`);
 }
 async function capTatCa(){
-  const ds=active().filter(p=>!p.email&&!D.vai.some(v=>v.ma_vc===p.ma_vc));
+  const ds=active().filter(p=>!p.email&&!D.vai.some(v=>v.ma_vc===p.ma_vc&&v.vai==='quan_tri'));
   if(!ds.length)return toast('Không có ai cần cấp.');
   if(!confirm(`Đặt mật khẩu 123456 cho ${ds.length} người chưa có Gmail? Ai đã đổi mật khẩu cũng bị đặt lại. Trước khi họ đổi, người khác biết mã VC có thể đăng nhập thay.`))return;
   const r=[['Mã','Họ tên','Tổ','Mật khẩu mặc định']];let loi='';
@@ -463,7 +463,7 @@ async function start(client){
       <p class="muted">hoặc dùng mã viên chức</p><form><input id="mkMa" placeholder="Mã VC, ví dụ VC15" autocomplete="username"><input id="mkPass" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button class="pri" data-act="mklogin">Đăng nhập</button></form>`);
     const {data:tk,error:loiTk}=await sb.rpc('tk_hien_tai'); if(loiTk)throw loiTk;
     const out='<button data-act="logout">Đăng xuất</button>';
-    if(tk?.chi_google)return gate('Tài khoản có quyền quản lí: vui lòng đăng nhập bằng Google.',out);
+    if(tk?.chi_google)return gate('Tài khoản quản trị: vui lòng đăng nhập bằng Google.',out);
     if(tk?.phai_doi)return gate('Đổi mật khẩu tạm trước khi sử dụng.',`<form><input id="mk1" type="password" placeholder="Mật khẩu mới" autocomplete="new-password"><input id="mk2" type="password" placeholder="Nhập lại" autocomplete="new-password"><button class="pri" data-act="mkdoi">Đổi mật khẩu</button></form>${out}`);
     await load();
     S.me=D.vc.find(p=>p.ma_vc===tk?.ma_vc&&p.dang_lam);
