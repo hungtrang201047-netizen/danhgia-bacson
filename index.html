@@ -85,7 +85,7 @@ function annual(people,ratio=0.2){               // thẻ 5; people: {months:[s�
 const CAT={"dm":[["NN.01","Trừ tháng",1,"Trang phục, đầu tóc không đúng quy định",1,"lần"],["NN.02","Trừ tháng",1,"Không thực hiện đồng phục sáng thứ Hai / lễ phục",1,"lần"],["NN.03","Trừ tháng",1,"Không đeo thẻ trong giờ hành chính",1,"lần"],["NN.04","Trừ tháng",1,"Rượu bia, thuốc lá, ăn uống không phù hợp khi làm việc, họp",2,"lần"],["NN.05","Trừ tháng",1,"Ứng xử không đúng mực, gây mất đoàn kết, xúc phạm người khác",2.5,"lần"],["NN.06","Trừ tháng",1,"Góp ý, tiếp thu phê bình không đúng mực",2,"lần"],["NN.07","Trừ tháng",1,"Thiếu công tâm, tiếp tay làm trái quy định",3,"lần"],["NN.08","Trừ tháng",1,"Không giữ vệ sinh, tài sản; không tắt điện, khóa phòng",1,"lần"],["NN.09","Trừ tháng",1,"Dùng điện thoại, thiết bị cá nhân vào việc riêng khi lên lớp, họp",1.5,"lần"],["NC.01","Trừ tháng",2,"Nghỉ có phép cả ngày (ngoài chế độ)",6,"ngày"],["NC.02","Trừ tháng",2,"Nghỉ có phép một buổi",4,"buổi"],["NC.03","Trừ tháng",2,"Nghỉ có phép một tiết",2,"tiết"],["NC.04","Trừ tháng",2,"Nghỉ tiết không phép",6,"tiết"],["NC.05","Trừ tháng",2,"Nghỉ không phép buổi hoạt động chung",12,"buổi"],["NC.06","Trừ tháng",2,"Tự ý đổi tiết",3,"tiết"],["NC.07","Trừ tháng",2,"Vắng chào cờ đầu tháng không phép",6,"lần"],["NC.08","Trừ tháng",2,"Vắng chào cờ đầu tháng có phép",3,"lần"],["CM.01","Trừ tháng",3,"Vào muộn 5 đến dưới 10 phút",2,"tiết"],["CM.02","Trừ tháng",3,"Vào muộn 10 đến dưới 20 phút",3,"tiết"],["CM.03","Trừ tháng",3,"Vào muộn từ 20 phút",5,"tiết"],["CM.04","Trừ tháng",3,"Ra sớm trước hiệu lệnh trống",1.5,"lần"],["CM.05","Trừ tháng",3,"Ra sớm trước 5 phút",2,"tiết"],["CM.06","Trừ tháng",3,"Ra sớm 5 đến 10 phút",3,"tiết"],["CM.07","Trừ tháng",3,"Ra sớm trên 10 đến 20 phút",4,"tiết"],["CM.08","Trừ tháng",3,"Ra sớm trên 20 phút",5,"tiết"],["CM.09","Trừ tháng",3,"KHBD không theo thống nhất của bộ môn",1,"bài"],["CM.10","Trừ tháng",3,"KHBD duyệt không đúng thời gian",1.5,"lần"],["CM.11","Trừ tháng",3,"Lên lớp dùng KHBD cũ",2,"lần"],["CM.12","Trừ tháng",3,"Lên lớp không có KHBD",4,"lần"],["CM.13","Trừ tháng",3,"Dạy không đúng nội dung, tiến độ PPCT",2,"tiết"],["CM.14","Trừ tháng",3,"Cắt xén chương trình",3,"lần"],["CM.15","Trừ tháng",3,"Coi kiểm tra đến muộn (nhập 2, 3, 4 hoặc 5 vào Điểm nhập tay)",null,"lần"],["CM.16","Trừ tháng",3,"Sai quy chế thi, ảnh hưởng kết quả (nhập 1–5 điểm)",null,"lần"],["CM.17","Trừ tháng",3,"Dùng điện thoại khi coi thi, kiểm tra (kèm biên bản)",3,"lần"],["CM.18","Trừ tháng",3,"Làm việc riêng khi coi thi, kiểm tra",1.5,"lần"],["CM.19","Trừ tháng",3,"Sổ đầu bài ghi thiếu, đánh giá giờ dạy không đúng",1,"tiết"],["CM.20","Trừ tháng",3,"Cập nhật thông tin, vào điểm chậm tiến độ",2,"lớp"],["CM.21","Trừ tháng",3,"Ký xác nhận sổ không đúng quy định, tiến độ",1,"lỗi"],["CM.22","Trừ tháng",3,"Nộp đề kiểm tra không đúng yêu cầu",2,"lần"],["CM.23","Trừ tháng",3,"Đề kiểm tra sai kiến thức, trình bày",3,"lỗi"],["CM.24","Trừ tháng",3,"Chấm sai đáp án, thang điểm",1,"lỗi"],["CM.25","Trừ tháng",3,"Trả bài kiểm tra quá hạn",1.5,"lần"],["CM.26","Trừ tháng",3,"Sai sót nghiêm trọng, lộ đề",15,"lần"],["CM.27","Trừ tháng",3,"Không nộp hồ sơ chuyên môn để kiểm tra",25,"lần"],["CM.28","Trừ tháng",3,"Sai sót khác (HĐTĐKT quyết định, nhập điểm tay)",null,"lần"],["HP.01","Trừ tháng",4,"Đi họp muộn từ 10 phút (có lí do)",1.5,"lần"],["HP.02","Trừ tháng",4,"Nói chuyện, làm việc riêng khi họp",1,"lần"],["HP.03","Trừ tháng",4,"Bỏ về trước khi kết thúc (nhập 2–5 điểm)",null,"lần"],["HP.04","Trừ tháng",4,"Ngồi, đứng không đúng vị trí tổ chức",0.5,"lần"],["HP.05","Trừ tháng",4,"Không hoàn thành nhiệm vụ được phân công",2.5,"lần"],["TH.01","Trừ tháng",5,"Tham gia tập huấn không đầy đủ",2.5,"lần"],["TH.02","Trừ tháng",5,"Không triển khai đầy đủ, kịp thời sau tập huấn",2.5,"lần"],["BC.01","Trừ tháng",6,"Nộp báo cáo không đúng quy định, thời gian",3,"lần"],["KN.01","Trừ tháng",7,"Không chấp hành phân công kiêm nhiệm",2.5,"lần"],["KN.02","Trừ tháng",7,"Không hoàn thành tốt nhiệm vụ kiêm nhiệm",2.5,"lần"],["CN.01","Trừ tháng",8,"GVCN truyền tải chủ trương tới HS, phụ huynh chưa tốt",1.5,"lần"],["CN.02","Trừ tháng",8,"Phối hợp phụ huynh chưa tốt",1,"lần"],["CN.03","Trừ tháng",8,"Lớp thường xuyên cuối khối, chưa có biện pháp",0.5,"tháng"],["CN.04","Trừ tháng",8,"Không bảo đảm hoạt động chung, trực tuần của lớp",3,"lần"],["HK.01","Trừ học kì","","Dự giờ đột xuất: không đạt",1,"kì"],["HK.02","Trừ học kì","","Dự giờ đột xuất: trung bình",0.5,"kì"],["HK.03","Trừ học kì","","Chỉ tiêu bộ môn thấp 10–15%",0.5,"lớp"],["HK.04","Trừ học kì","","Chỉ tiêu bộ môn thấp trên 15–20%",1,"lớp"],["HK.05","Trừ học kì","","Chỉ tiêu bộ môn thấp trên 20%",2,"lớp"],["HK.06","Trừ học kì","","Có đề nghị đổi GVCN, GVBM được xác minh",2,"kì"],["HK.07","Trừ học kì","","Vi phạm đạo đức, pháp luật chưa đến mức kỷ luật (nhập tay)",null,"kì"],["HK.08","Trừ học kì","","Vi phạm quy định dạy thêm (nhập tay)",null,"kì"],["HK.09","Trừ học kì","","Hồ sơ cuối kì loại B",2,"kì"],["HK.10","Trừ học kì","","Hồ sơ cuối kì loại C",4,"kì"],["HK.11","Trừ học kì","","Hồ sơ cuối kì loại D",6,"kì"],["HK.12","Trừ học kì","","Hồ sơ cuối kì không xếp loại",8,"kì"],["HK.13","Trừ học kì","","Không nộp hồ sơ cuối kì",25,"kì"],["TQ.01","Thưởng GV","","Ôn HS giỏi quốc gia: Nhất",10,"giải"],["TQ.02","Thưởng GV","","Ôn HS giỏi quốc gia: Nhì",8,"giải"],["TQ.03","Thưởng GV","","Ôn HS giỏi quốc gia: Ba",6,"giải"],["TQ.04","Thưởng GV","","Ôn HS giỏi quốc gia: Khuyến khích/Tư",4,"giải"],["TT.01","Thưởng GV","","Ôn đội cấp tỉnh, HS đạt giải quốc gia: Nhất",5,"giải"],["TT.02","Thưởng GV","","Ôn đội cấp tỉnh, HS đạt giải quốc gia: Nhì",4,"giải"],["TT.03","Thưởng GV","","Ôn đội cấp tỉnh, HS đạt giải quốc gia: Ba",3,"giải"],["TT.04","Thưởng GV","","Ôn đội cấp tỉnh, HS đạt giải quốc gia: Khuyến khích/Tư",2,"giải"],["TS.01","Thưởng GV","","Ôn HSG tỉnh, KHKT, Giai điệu tuổi hồng, khởi nghiệp: Nhất",4,"giải"],["TS.02","Thưởng GV","","Ôn HSG tỉnh, KHKT, Giai điệu tuổi hồng, khởi nghiệp: Nhì",3,"giải"],["TS.03","Thưởng GV","","Ôn HSG tỉnh, KHKT, Giai điệu tuổi hồng, khởi nghiệp: Ba",2,"giải"],["TS.04","Thưởng GV","","Ôn HSG tỉnh, KHKT, Giai điệu tuổi hồng, khởi nghiệp: Khuyến khích/Tư",1,"giải"],["TK.01","Thưởng GV","","Ôn cuộc thi, hội thao cấp tỉnh khác: Nhất",2,"giải"],["TK.02","Thưởng GV","","Ôn cuộc thi, hội thao cấp tỉnh khác: Nhì",1.5,"giải"],["TK.03","Thưởng GV","","Ôn cuộc thi, hội thao cấp tỉnh khác: Ba",1,"giải"],["TK.04","Thưởng GV","","Ôn cuộc thi, hội thao cấp tỉnh khác: Khuyến khích/Tư",0.5,"giải"],["GQ.01","Thưởng GV","","GV dự thi cấp quốc gia (Bộ tổ chức): Nhất",8,"giải"],["GQ.02","Thưởng GV","","GV dự thi cấp quốc gia (Bộ tổ chức): Nhì",6,"giải"],["GQ.03","Thưởng GV","","GV dự thi cấp quốc gia (Bộ tổ chức): Ba",4,"giải"],["GQ.04","Thưởng GV","","GV dự thi cấp quốc gia (Bộ tổ chức): Khuyến khích/Tư",2,"giải"],["GS.01","Thưởng GV","","GV dự thi do Sở tổ chức: Nhất",4,"giải"],["GS.02","Thưởng GV","","GV dự thi do Sở tổ chức: Nhì",3,"giải"],["GS.03","Thưởng GV","","GV dự thi do Sở tổ chức: Ba",2,"giải"],["GS.04","Thưởng GV","","GV dự thi do Sở tổ chức: Khuyến khích/Tư",1,"giải"],["GS.05","Thưởng GV","","GV dự thi do Sở tổ chức: Danh hiệu GVDG, GVCN giỏi tỉnh",4,"giải"],["PQ.01","Thưởng GV","","Cuộc thi Bộ phối hợp (cá nhân): Xuất sắc/Đặc biệt",1.5,"giải"],["PQ.02","Thưởng GV","","Cuộc thi Bộ phối hợp (cá nhân): Nhất",1,"giải"],["PQ.03","Thưởng GV","","Cuộc thi Bộ phối hợp (cá nhân): Nhì",0.75,"giải"],["PQ.04","Thưởng GV","","Cuộc thi Bộ phối hợp (cá nhân): Ba",0.5,"giải"],["PQ.05","Thưởng GV","","Cuộc thi Bộ phối hợp (cá nhân): Khuyến khích",0.25,"giải"],["PS.01","Thưởng GV","","Cuộc thi Sở phối hợp (cá nhân): Xuất sắc/Đặc biệt",1,"giải"],["PS.02","Thưởng GV","","Cuộc thi Sở phối hợp (cá nhân): Nhất",0.75,"giải"],["PS.03","Thưởng GV","","Cuộc thi Sở phối hợp (cá nhân): Nhì",0.5,"giải"],["PS.04","Thưởng GV","","Cuộc thi Sở phối hợp (cá nhân): Ba",0.25,"giải"],["TG.01","Thưởng GV","","GVDG, GVCN giỏi cấp trường",2,"lần"],["TG.02","Thưởng GV","","Đoàn trường, tổ chuyên môn đạt thành tích (nhập tay theo mục 3.2.2)",null,"lần"],["LC.01","Lớp cộng","","HS đạt giải quốc gia",3,"giải"],["LC.02","Lớp cộng","","Cá nhân giải Nhất tỉnh",1.5,"giải"],["LC.03","Lớp cộng","","Cá nhân giải Nhì tỉnh",1,"giải"],["LC.04","Lớp cộng","","Cá nhân giải Ba tỉnh",0.75,"giải"],["LC.05","Lớp cộng","","Cá nhân giải KK tỉnh",0.5,"giải"],["LC.06","Lớp cộng","","Tập thể giải Nhất trường/chặng",2,"lần"],["LC.07","Lớp cộng","","Tập thể giải Nhì",1.5,"lần"],["LC.08","Lớp cộng","","Tập thể giải Ba",1,"lần"],["LC.09","Lớp cộng","","Tập thể giải KK",0.5,"lần"],["LC.10","Lớp cộng","","Cá nhân giải Nhất trường/chặng",0.6,"lần"],["LC.11","Lớp cộng","","Cá nhân giải Nhì",0.45,"lần"],["LC.12","Lớp cộng","","Cá nhân giải Ba",0.3,"lần"],["LC.13","Lớp cộng","","Cá nhân giải KK",0.15,"lần"],["LC.14","Lớp cộng","","Học sinh xuất sắc",0.3,"HS"],["LC.15","Lớp cộng","","Học sinh giỏi",0.15,"HS"],["LT.01","Lớp trừ","","Không tham gia cuộc thi, giải do trường tổ chức",3,"lần"],["LT.02","Lớp trừ","","HS vi phạm bị xử lý hành chính",1,"lần"]],"amax":[[5,5],[5,5],[5,5],[5,5],[5,3],[5,4],[0,3]],"anames":["Chính trị tư tưởng, chấp hành chủ trương, pháp luật","Đạo đức, lối sống, chuẩn mực đạo đức nghề nghiệp","Ý thức tổ chức kỷ luật, kỷ cương hành chính","Năng lực chuyên môn, nghiệp vụ theo vị trí việc làm","Tinh thần trách nhiệm, chủ động và phối hợp công tác","Đổi mới, sáng tạo, ứng dụng CNTT, chuyển đổi số","Tham gia (1đ) & Đạt giải (2đ) cuộc thi Đảng, ngành"],"tran":[[0,"M5"],[50,"M4"],[70,"M3"],[90,"M2"],[100,"M1"]],"nv":{"Kế toán":[["KT01","Lập dự toán, theo dõi và điều hành dự toán thu – chi ngân sách",10],["KT02","Thanh toán, kiểm soát chứng từ, hạch toán kế toán đúng chế độ",13],["KT03","Lập báo cáo tài chính, quyết toán và thực hiện công khai tài chính",10],["KT04","Quản lý tiền lương, phụ cấp, BHXH và các chế độ chính sách NLĐ",10],["KT05","Quản lý tài sản công, hồ sơ mua sắm, sửa chữa, kiểm kê tài sản",10],["KT06","Tham mưu cho Hiệu trưởng về công tác tài chính – kế toán",7],["KT07","Điều hành, kiểm tra và tổng hợp hoạt động Tổ Văn phòng",5],["KT08","Cải cách hành chính, chuyển đổi số tài chính và nhiệm vụ đột xuất",5]],"Văn thư":[["VT01","Tiếp nhận, đăng ký, phân loại, chuyển giao văn bản đến kịp thời",10],["VT02","Kiểm tra thể thức, phát hành văn bản đi và quản lý, sử dụng con dấu",10],["VT03","Quản lý, phân loại, chỉnh lý và lưu trữ hồ sơ, tài liệu cơ quan",10],["TQ01","Quản lý thu – chi tiền mặt đúng chứng từ, ghi chép sổ quỹ hằng ngày",15],["TQ02","Đối chiếu số liệu với Kế toán, kiểm kê quỹ và bảo đảm an toàn tiền quỹ",10],["VT04","Cập nhật dữ liệu hành chính, sử dụng chữ ký số và phần mềm văn thư",10],["VT05","Phối hợp phục vụ công tác chung và thực hiện nhiệm vụ đột xuất",5]],"Giáo vụ":[["GV01","Quản lý hồ sơ, học bạ học sinh (bản giấy và học bạ số) trên hệ thống",20],["GV02","Quản lý, chuẩn bị hồ sơ các kỳ thi, kiểm tra định kỳ, tốt nghiệp",10],["GV03","Vận hành phần mềm và hồ sơ công tác tuyển sinh đầu cấp",10],["GV04","Thực hiện thủ tục, hồ sơ học sinh chuyển đi, chuyển đến, bảo lưu",5],["GV05","Thống kê, tổng hợp số liệu và lập báo cáo giáo vụ định kỳ, đột xuất",10],["GV06","Bảo đảm tiến độ, độ chính xác và an toàn bảo mật dữ liệu học sinh",8],["GV07","Phối hợp với GVCN, tổ chuyên môn và thực hiện nhiệm vụ đột xuất",7]],"Y tế":[["YT01","Xây dựng và triển khai kế hoạch công tác Y tế học đường năm học",5],["YT02","Quản lý hồ sơ, sổ sách y tế, tủ thuốc và cập nhật phần mềm y tế",10],["YT03","Tổ chức sơ cấp cứu ban đầu, theo dõi sức khỏe định kỳ học sinh",5],["YT04","Tuyên truyền, giáo dục sức khỏe, vệ sinh học đường, ATTP",10],["TL01","Xây dựng kế hoạch công tác tư vấn tâm lý học đường",8],["TL02","Thực hiện tư vấn tâm lý cho HS, lập hồ sơ theo dõi bảo mật",15],["TL03","Phòng chống dịch bệnh, tai nạn thương tích, bảo đảm an toàn trường học",10],["TL04","Phối hợp với GVCN, PHHS, cơ sở y tế và thực hiện nhiệm vụ đột xuất",7]],"Thiết bị":[["TB01","Quản lý, theo dõi danh mục tài sản, thiết bị dạy học toàn trường",15],["TB02","Thực hiện cấp phát, thu hồi và bảo quản thiết bị dạy học",10],["TB03","Chuẩn bị thiết bị, hóa chất phục vụ giờ dạy thực hành, thí nghiệm",12],["TB04","Kiểm kê định kỳ, lập hồ sơ thanh lý, đề xuất sửa chữa/mua sắm",10],["TB05","Ghi chép, lưu trữ đầy đủ hệ thống sổ sách, hồ sơ thiết bị",10],["TB06","Bảo đảm an toàn phòng thí nghiệm, PCCC và quản lý hóa chất",8],["TB07","Phối hợp tổ chuyên môn và thực hiện nhiệm vụ đột xuất",5]],"Thư viện":[["TV01","Quản lý, bảo quản sách giáo khoa, sách tham khảo, báo, tạp chí",15],["TV02","Nhập, xuất, phân loại, biên mục và sắp xếp tài liệu khoa học",10],["TV03","Tổ chức phục vụ giáo viên và học sinh đọc, mượn tài liệu",10],["TV04","Quản lý đầy đủ hệ thống hồ sơ, sổ sách thư viện chuẩn",10],["TV05","Kiểm kê định kỳ, thanh lọc tài liệu cũ hỏng và đề xuất bổ sung",8],["TV06","Ứng dụng CNTT, vận hành phần mềm thư viện và thư viện số",7],["TV07","Tổ chức hoạt động phát triển văn hóa đọc, phối hợp và nhiệm vụ đột xuất",10]]}};
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MON=['T9','T10','T11','T12','T1','T2','T3','T4','T5'], LV=['M1','M2','M3','M4','M5','KPS'];
+const MON=['T9','T10','T11','T12','T1','T2','T3','T4','T5','T6','T7','T8'], LV=['M1','M2','M3','M4','M5','KPS'];
 const NV_N=['Giảng dạy (tiết)','Chủ nhiệm (tuần)','Tổ trưởng/Tổ phó CM (tuần)','Bồi dưỡng HSG (tiết)','Ôn thi tốt nghiệp (tiết)','Phụ đạo (tiết)','TDTT – QPAN (buổi)','KHKT – Khởi nghiệp (đề tài)','STEM/CLB (buổi)','Đoàn TN (tuần)','Hoạt động chung (đợt)'];
 const LOI=['Thiếu KHBD theo PPCT/KHGD','Nội dung KHBD chưa đạt','Cập nhật hệ thống chậm/sai','Sai mẫu, cấu trúc','Không điều chỉnh, bổ sung','Thiếu thông tin HS, GVBM, BĐD CMHS','Thiếu cơ cấu lớp, sơ đồ','Thiếu kế hoạch, chỉ tiêu','Thiếu biện pháp duy trì sĩ số','Theo dõi HS chưa kịp thời','Ghi chép chỉ đạo chưa đủ'];
 const CBN=['Lãnh đạo, điều hành','Chất lượng, hiệu quả','Tiến độ, báo cáo','Chỉ tiêu lĩnh vực','Tham mưu, phối hợp','Đổi mới, chuyển đổi số'];
@@ -115,16 +115,18 @@ function evalPhieu(p,d,t){ // kết quả tự đánh giá + kiểm tra hợp l�
 const logPts=r=>{const c=DM[r.ma_loi];return c?round((r.diem_tay??c.diem??0)*(r.so_lan??1)/(r.chia_cho||1),3):0};
 const hk=t=>MON.indexOf(t)<4?1:2;
 function dossierOf(m,t){const c=chotOf(m,t),p=phieuOf(m,t);return dossier(c?.loi||[],num(p?.du_lieu.q?.[1])>0)}
-function emuMonth(m,t){ // null nếu tháng chưa theo dõi
-  if(!monthOf(t).theo_doi_td)return null;
+function emuMonth(m,t){ // chỉ tháng BGH đã chốt chính thức mới đưa sang thi đua
+  if(!chotOf(m,t)?.chinh_thuc)return null;
   const by=Array(8).fill(0);
   D.log.forEach(r=>{const c=DM[r.ma_loi];if(r.ma_vc===m&&r.thang===t&&c?.nhom==='Trừ tháng'&&c.tc)by[c.tc-1]+=logPts(r)});
   return emulationMonth(by,chotOf(m,t)?.da_chot?dossierOf(m,t).grade:null);
 }
-function official(m,t){ // điểm được tính vào năm học
+function toChot(m,t){ // điểm do tổ chốt (giáo viên)
+  const p=person(m),ph=phieuOf(m,t),c=chotOf(m,t); if(!ph||!c?.da_chot||p.doi_tuong!=='Giáo viên')return null;
+  const d=ph.du_lieu;return teacher({a:d.a||[],q:d.q||[],m:d.m||[],role:p.chuc_vu,aChot:c.a_chot,chot:c.muc_chot.l||[]})}
+function official(m,t){ // điểm chính thức: được tính vào năm học và thi đua
   const p=person(m),ph=phieuOf(m,t); if(!ph)return null;
-  if(p.doi_tuong==='Giáo viên'){const c=chotOf(m,t);if(!c?.da_chot)return null;
-    const d=ph.du_lieu;return teacher({a:d.a||[],q:d.q||[],m:d.m||[],role:p.chuc_vu,aChot:c.a_chot,chot:c.muc_chot.l||[]})}
+  if(p.doi_tuong==='Giáo viên')return chotOf(m,t)?.chinh_thuc?toChot(m,t):null;
   if(!ph.da_gui)return null; const r=evalPhieu(p,ph.du_lieu,t); return r.err?null:r;
 }
 const bonusCN=m=>D.lop.filter(l=>l.gvcn===m).reduce((s,l)=>s+({'Xuất sắc':1.5,'Tiên tiến':1,'Xét thêm':.5}[l.danh_hieu]||0),0);
@@ -136,9 +138,13 @@ function emuYear(m){
   const y=h1==null||h2==null?null:round((h1+h2)/2+th+cn);
   return {h1,h2,th,cn,y,loai:y==null?'':emulationGrade(y)};
 }
-function classYear(l){
-  const w=D.tuan.filter(x=>x.lop===l.ten&&x.so_tiet>0); if(!w.length)return null;
-  const avg=w.reduce((s,x)=>s+classWeek(+x.ne_nep,+x.tong_diem_ht,+x.so_tiet),0)/w.length;
+const wMonth=t=>{const b=D.cfg.ngay_bd;if(!b)return null;const [y,m,d]=String(b).slice(0,10).split('-').map(Number);return 'T'+(new Date(Date.UTC(y,m-1,d+7*(t-1))).getUTCMonth()+1)};
+const clDone=(loai,ma)=>D.cl.some(x=>x.loai===loai&&x.ma===String(ma));
+const wScore=x=>classWeek(+x.ne_nep,+x.tong_diem_ht,+x.so_tiet);
+function classMonth(l,m){const w=D.tuan.filter(x=>x.lop===l.ten&&x.so_tiet>0&&wMonth(x.tuan)===m);return w.length&&clDone('thang',m)?round(w.reduce((s,x)=>s+wScore(x),0)/w.length,3):null}
+function classYear(l){ // chỉ tính các tuần thuộc tháng đã chốt
+  const w=D.tuan.filter(x=>x.lop===l.ten&&x.so_tiet>0&&clDone('thang',wMonth(x.tuan))); if(!w.length)return null;
+  const avg=w.reduce((s,x)=>s+wScore(x),0)/w.length;
   const sum=g=>D.log.reduce((s,r)=>s+(r.lop===l.ten&&DM[r.ma_loi]?.nhom===g?logPts(r):0),0);
   return {n:w.length,avg:round(avg,3),y:round((avg*6+(sum('Lớp cộng')-sum('Lớp trừ'))/D.cfg.so_tuan)/7,3)};
 }
@@ -146,9 +152,9 @@ function classYear(l){
 /* ---------- Dữ liệu ---------- */
 async function all(table,order){let out=[],i=0;for(;;){let q=sb.from(table).select('*').range(i,i+999);order.forEach(o=>q=q.order(o));const {data,error}=await q;if(error)throw error;out=out.concat(data);if(data.length<1000)return out;i+=1000}}
 async function load(){
-  const [vc,vai,thang,phieu,chot,log,lop,tuan,cfg]=await Promise.all([all('vien_chuc',['ma_vc']),all('vai_tro',['ma_vc','vai']),all('thang',['ma']),all('phieu',['ma_vc','thang']),all('chot',['ma_vc','thang']),all('nhat_ky_thi_dua',['id']),all('lop',['ten']),all('tuan_lop',['tuan','lop']),all('cau_hinh',['id'])]);
+  const [vc,vai,thang,phieu,chot,log,lop,tuan,cfg,cl]=await Promise.all([all('vien_chuc',['ma_vc']),all('vai_tro',['ma_vc','vai']),all('thang',['ma']),all('phieu',['ma_vc','thang']),all('chot',['ma_vc','thang']),all('nhat_ky_thi_dua',['id']),all('lop',['ten']),all('tuan_lop',['tuan','lop']),all('cau_hinh',['id']),all('chot_lop',['loai','ma'])]);
   chot.forEach(c=>{if(c.a_chot!=null)c.a_chot=+c.a_chot});
-  D={vc,vai,thang,phieu,chot,log,lop,tuan,cfg:cfg[0]||{so_tuan:35}};
+  D={vc,vai,thang,phieu,chot,log,lop,tuan,cl,cfg:cfg[0]||{so_tuan:35}};
 }
 async function run(promise,ok){const {data,error}=await promise;if(error){toast(vErr(error),true);return false}if(Array.isArray(data)&&!data.length){toast('Không lưu được: bạn không có quyền hoặc dữ liệu đã khóa.',true);return false}await load();S.dirty=false;toast(ok);render();return true}
 
@@ -163,7 +169,7 @@ function cards(){
   const c=[['phieu','Phiếu tự đánh giá của tôi']];
   if(has('to_truong'))c.push(['chot','Tổ kiểm tra, chốt điểm']);
   if(has('thi_dua','to_truong','to_pho'))c.push(['nk','Nhật ký thi đua']);
-  if(has('thi_dua','quan_tri'))c.push(['lop','Thi đua lớp']);
+  if(has('thi_dua','quan_tri','chot_lop'))c.push(['lop','Thi đua lớp']);
   return c;
 }
 function tabs(){
@@ -239,7 +245,7 @@ function formChot(){
   const p=person(m),ph=phieuOf(m,t);
   if(!ph?.da_gui)return head+'<p class="status">Giáo viên chưa gửi phiếu tháng này.</p>';
   const d=ph.du_lieu,c=chotOf(m,t)||{loi:[],muc_chot:{}},lock=monthOf(t).khoa||c.da_chot,self=evalPhieu(p,d,t);
-  return head+`<p class="status">${c.da_chot?'🔒 Đã chốt':'Chờ tổ chốt'} · Tự nhận: A ${self.A} + B ${self.B} = <b>${self.total}</b></p>
+  return head+`<p class="status">${c.chinh_thuc?'✅ BGH đã chốt chính thức (muốn sửa phải nhờ BGH bỏ chính thức)':c.da_chot?'🔒 Tổ đã chốt, chờ BGH chốt chính thức':'Chờ tổ chốt'} · Tự nhận: A ${self.A} + B ${self.B} = <b>${self.total}</b></p>
   ${d.gc?`<p class="muted">GV ghi: ${esc(d.gc)}</p>`:''}
   <form id="fChot"><fieldset ${lock?'disabled':''}>
   <h3>Số lỗi hồ sơ (Phụ lục 6) – nhập số lỗi, không nhập điểm</h3>
@@ -251,7 +257,7 @@ function formChot(){
   <div id="live" class="score"></div>
   <div class="actions"><button type="button" data-act="luuchot">Lưu</button><button type="button" class="pri" data-act="chot">Chốt điểm</button></div>
   </fieldset></form>
-  ${c.da_chot&&!monthOf(t).khoa?'<button data-act="mochot">Mở chốt để sửa</button>':''}`;
+  ${c.da_chot&&!c.chinh_thuc&&!monthOf(t).khoa?'<button data-act="mochot">Mở chốt để sửa</button>':''}`;
 }
 function readChot(){
   const f=$('#fChot'),v=n=>f.elements[n]?.value??'';
@@ -304,10 +310,31 @@ async function addLog(){
 }
 function formLop(){
   const gv=D.vc.filter(p=>p.doi_tuong==='Giáo viên'&&p.dang_lam).map(p=>[p.ma_vc,`${p.ho_ten} (${p.ma_vc})`]);
-  return `<h2>Thi đua lớp (Phụ lục 5)</h2>
-  <h3>Điểm tuần</h3><form id="fTuan"><div class="grid3"><label>Tuần${numIn('tuan',null,null,'step="1"')}</label><label>Lớp${sel('lop',D.lop.map(l=>l.ten),'')}</label><label>TB nền nếp (thang 10)${numIn('nn',null,10)}</label><label>Tổng điểm học tập${numIn('ht',null)}</label><label>Tổng số tiết${numIn('tiet',null,null,'step="1"')}</label></div><div class="actions"><button type="button" class="pri" data-act="tuan">Lưu tuần</button></div></form>
+  return `${chotUI()}${has('chot_lop')?`<h3>Điểm tuần</h3><form id="fTuan"><div class="grid3"><label>Tuần${numIn('tuan',null,null,'step="1"')}</label><label>Lớp${sel('lop',D.lop.map(l=>l.ten),'')}</label><label>TB nền nếp (thang 10)${numIn('nn',null,10)}</label><label>Tổng điểm học tập${numIn('ht',null)}</label><label>Tổng số tiết${numIn('tiet',null,null,'step="1"')}</label></div><div class="actions"><button type="button" class="pri" data-act="tuan">Lưu tuần</button></div></form>`:''}
   <h3>Lớp, GVCN, danh hiệu</h3><form id="fLop"><div class="grid3"><label>Tên lớp<input name="ten" placeholder="10A1"></label><label>GVCN${sel('gvcn',gv,'')}</label><label>Nhóm lớp<input name="nhom" placeholder="Khối 10"></label><label>Danh hiệu năm${sel('dh',['Xuất sắc','Tiên tiến','Xét thêm'],'')}</label></div><p class="muted">Nhập tên lớp đã có để cập nhật.</p><div class="actions"><button type="button" class="pri" data-act="lop">Lưu lớp</button></div></form>`;
 }
+function chotUI(){
+  const can=has('chot_lop'),ds=[...new Set(D.tuan.map(x=>x.tuan))].sort((a,b)=>a-b);
+  const nut=(l,m,done)=>can?`<button data-cl="${l}|${m}|${done?0:1}">${done?'Mở chốt':'Chốt'}</button>`:'';
+  const ms=MON.filter(m=>D.tuan.some(x=>wMonth(x.tuan)===m));
+  return `<h2>Thi đua lớp (Phụ lục 5)</h2><p class="muted">Quy trình: nhập điểm tuần → chốt từng tuần → chốt tháng. ${can?'':'Bạn chỉ xem; người được giao chốt thi đua lớp mới nhập và chốt.'}</p>
+  ${D.cfg.ngay_bd&&D.cfg.ngay_kt?'':'<p class="muted">⚠️ Quản trị chưa khai ngày bắt đầu và kết thúc năm học nên chưa nhập tuần được.</p>'}
+  ${can?'<details><summary>Dán điểm tuần từ Excel</summary><p class="muted">Mỗi dòng: Lớp, Tuần, TB nền nếp, Tổng điểm học tập, Tổng số tiết (chép 5 cột từ Excel).</p><textarea id="bulkT" rows="6" placeholder="10A1\t1\t9.5\t520.5\t60"></textarea><div class="actions"><button class="pri" data-act="bulkT">Lưu điểm tuần</button></div></details>':''}
+  ${ds.length?table(['Tuần','Tháng','Số lớp','Trạng thái',''],ds.map(t=>tr([t,wMonth(t)||'',D.tuan.filter(x=>x.tuan===t).length,clDone('tuan',t)?'Đã chốt':'Chưa chốt',nut('tuan',t,clDone('tuan',t))]))):''}
+  ${ms.length?table(['Tháng','Số tuần có dữ liệu','Trạng thái',''],ms.map(m=>tr([m,[...new Set(D.tuan.filter(x=>wMonth(x.tuan)===m).map(x=>x.tuan))].length,clDone('thang',m)?'Đã chốt':'Chưa chốt',nut('thang',m,clDone('thang',m))])) ):''}`;
+}
+async function bulkTuan(){
+  const rows=$('#bulkT').value.split('\n').map(x=>x.trim()).filter(Boolean),items=[],bad=[];
+  rows.forEach(l=>{const c=l.split(/[\t;|]+|\s{2,}|\s+/).filter(Boolean),n=x=>+String(x).replace(',','.');
+    const lop=(c[0]||'').toUpperCase(),t=+c[1],nn=n(c[2]),ht=n(c[3]),tiet=+c[4];
+    const ok=c.length===5&&D.lop.some(x=>x.ten===lop)&&Number.isInteger(t)&&t>=1&&t<=D.cfg.so_tuan&&wMonth(t)&&nn>=0&&nn<=10&&ht>=0&&Number.isInteger(tiet)&&tiet>0&&!clDone('tuan',t)&&!clDone('thang',wMonth(t));
+    ok?items.push({tuan:t,lop,ne_nep:nn,tong_diem_ht:ht,so_tiet:tiet}):bad.push(l)});
+  if(bad.length)return toast(`Chưa lưu. ${bad.length} dòng sai (lớp chưa khai báo, tuần ngoài năm học/đã chốt, hoặc số sai): ${bad.slice(0,3).join(' | ')}`,true);
+  if(!items.length||!confirm(`Lưu điểm tuần cho ${items.length} dòng?`))return;
+  for(const x of items){const {error}=await sb.from('tuan_lop').upsert(x).select();if(error){await load();render();return toast(`Lớp ${x.lop} tuần ${x.tuan}: ${error.message}`,true)}}
+  await load();render();toast(`Đã lưu ${items.length} dòng.`);
+}
+async function chotLop(l,m,v){const {error}=await sb.rpc('chot_lop_dat',{k:l,m,v});if(error)return toast(error.message,true);await load();render();toast(v?'Đã chốt.':'Đã mở chốt.')}
 async function saveTuan(){
   const f=$('#fTuan'),v=n=>f.elements[n].value;
   if(!v('tuan')||!v('lop')||v('nn')===''||v('ht')===''||!(+v('tiet')>0))return toast('Nhập đủ tuần, lớp, điểm và số tiết.',true);
@@ -322,19 +349,20 @@ async function saveLop(){
 
 /* ----- Khối bên phải ----- */
 const active=()=>D.vc.filter(p=>p.dang_lam);
-const stateOf=(p,t)=>{const ph=phieuOf(p.ma_vc,t);if(p.doi_tuong==='Giáo viên'&&chotOf(p.ma_vc,t)?.da_chot)return 'Đã chốt';return !ph?'Chưa nhập':ph.da_gui?'Đã gửi':'Nháp'};
+const stateOf=(p,t)=>{const ph=phieuOf(p.ma_vc,t);if(p.doi_tuong==='Giáo viên'){const c=chotOf(p.ma_vc,t);if(c?.chinh_thuc)return 'Chính thức';if(c?.da_chot)return 'Tổ đã chốt'}return !ph?'Chưa nhập':ph.da_gui?'Đã gửi':'Nháp'};
 function vTong(){
   const t=S.month,l=active(),st=l.map(p=>stateOf(p,t)),n=k=>st.filter(x=>x===k).length;
   const to=[...new Set(l.map(p=>p.to_cm))];
   return `<h2>Tổng quan tháng ${t.slice(1)}</h2><p class="muted">Số liệu trong phạm vi bạn được xem (${l.length} viên chức).</p>
-  <div class="kpi">${['Chưa nhập','Nháp','Đã gửi','Đã chốt'].map(k=>`<div><b>${n(k)}</b><span>${k}</span></div>`).join('')}</div>
-  ${l.length>1?table(['Tổ','Tiến độ gửi / chốt'],to.map(x=>{const g=l.filter(p=>p.to_cm===x),d=g.filter(p=>/Đã/.test(stateOf(p,t))).length;return tr([esc(x),`<div class="bar"><i style="width:${d/g.length*100}%"></i></div> ${d}/${g.length}`])})):''}`;
+  <div class="kpi">${['Chưa nhập','Nháp','Đã gửi','Tổ đã chốt','Chính thức'].map(k=>`<div><b>${n(k)}</b><span>${k}</span></div>`).join('')}</div>
+  ${l.length>1?table(['Tổ','Tiến độ gửi / chốt'],to.map(x=>{const g=l.filter(p=>p.to_cm===x),d=g.filter(p=>/Đã|chốt|Chính/.test(stateOf(p,t))).length;return tr([esc(x),`<div class="bar"><i style="width:${d/g.length*100}%"></i></div> ${d}/${g.length}`])})):''}`;
 }
 function vThang(){
-  const t=S.month;
-  return `<h2>Đánh giá tháng ${t.slice(1)}</h2>${locTo()}`+table(['Mã','Họ tên','Tổ','Trạng thái','Tự nhận','Chính thức'],active().map(p=>{
-    const ph=phieuOf(p.ma_vc,t),s=ph?evalPhieu(p,ph.du_lieu,t):null,o=official(p.ma_vc,t);
-    return tr([p.ma_vc,esc(p.ho_ten),esc(p.to_cm),stateOf(p,t),s?s.total:'',o?`<b>${o.total}</b>`:''],has('to_truong')&&p.doi_tuong==='Giáo viên'&&p.to_cm===S.me.to_cm?`data-pick="${p.ma_vc}" class="click"`:'')}));
+  const t=S.month,bgh=has('bgh'),mo=!monthOf(t).khoa;
+  return `<h2>Đánh giá tháng ${t.slice(1)}</h2><p class="muted">Thứ tự: tự nhận → tổ chốt → chính thức (Ban giám hiệu). Chỉ điểm chính thức được đưa sang Năm học và Thi đua.</p>${locTo()}${bgh&&mo?'<div class="actions"><button data-act="ctall">Chốt chính thức các phiếu tổ đã chốt (theo tổ đang lọc)</button></div>':''}`+table(['Mã','Họ tên','Tổ','Trạng thái','Tự nhận','Tổ chốt','Chính thức',...(bgh?['']:[])],active().map(p=>{
+    const ph=phieuOf(p.ma_vc,t),s=ph?evalPhieu(p,ph.du_lieu,t):null,tc=toChot(p.ma_vc,t),o=official(p.ma_vc,t),c=chotOf(p.ma_vc,t);
+    const act=bgh?[c?.da_chot&&mo?`<button data-ct="${p.ma_vc}|${c.chinh_thuc?0:1}">${c.chinh_thuc?'Bỏ chính thức':'Chính thức'}</button>`:'']:[];
+    return tr([p.ma_vc,esc(p.ho_ten),esc(p.to_cm),stateOf(p,t),s?s.total:'',tc?tc.total:'',o?`<b>${o.total}</b>`:'',...act],has('to_truong')&&p.doi_tuong==='Giáo viên'&&p.to_cm===S.me.to_cm?`data-pick="${p.ma_vc}" class="click"`:'')}));
 }
 function yearRows(){
   const l=active(),r=annual(l.map(p=>({months:MON.map(t=>official(p.ma_vc,t)?.total??null),discipline:p.ky_luat,maternity:p.thai_san})));
@@ -345,14 +373,15 @@ const YH=['Mã','Họ tên','Tổ',...MON,'Số tháng','Bình quân','Xếp lo�
 function vNam(){const {full,rows}=yearRows();return `<h2>Tổng hợp năm học 2026–2027</h2>${full?'':'<p class="muted">Xếp loại tạm tính: giới hạn tỉ lệ xuất sắc chỉ tính khi Ban giám hiệu tổng hợp toàn trường.</p>'}${locTo()}`+table(YH,rows.map(r=>tr(r.map(esc))))}
 const EH=['Mã','Họ tên','Tổ',...MON,'HK I','HK II','Thưởng','GVCN','Cả năm','Loại'];
 const emuRows=()=>active().filter(p=>p.doi_tuong==='Giáo viên').map(p=>{const y=emuYear(p.ma_vc);return [p.ma_vc,p.ho_ten,p.to_cm,...MON.map(t=>emuMonth(p.ma_vc,t)??''),y.h1??'',y.h2??'',y.th,y.cn,y.y??'',y.loai]});
-const classRows=()=>D.lop.filter(l=>has('thi_dua','bgh','quan_tri')||l.gvcn===S.me.ma_vc).map(l=>{const y=classYear(l);return [l.ten,l.gvcn?person(l.gvcn).ho_ten:'',l.nhom||'',y?.n??'',y?.avg??'',y?.y??'',l.danh_hieu||'']});
-function vThiDua(){return `<h2>Thi đua giáo viên (Phụ lục 1)</h2><p class="muted">Chỉ tính các tháng được đánh dấu “đã theo dõi”.</p>${monthOf(S.month).theo_doi_td?'':`<p class="muted">⚠️ Tháng ${S.month.slice(1)} chưa được đánh dấu “Đã theo dõi thi đua” (người quản trị đánh dấu ở thẻ Quản trị) nên cột tháng này để trống.</p>`}${locTo()}${table(EH,emuRows().map(r=>tr(r.map(esc))))}<h2>Thi đua lớp</h2>${table(['Lớp','GVCN','Nhóm','Số tuần','TB tuần','Điểm năm','Danh hiệu'],classRows().map(r=>tr(r.map(esc))),has('thi_dua','bgh','quan_tri')?'Chưa khai báo lớp.':'Chỉ giáo viên chủ nhiệm xem được lớp của mình.')}`}
+const classRows=()=>D.lop.filter(l=>has('thi_dua','bgh','quan_tri','chot_lop')||l.gvcn===S.me.ma_vc).map(l=>{const y=classYear(l);return [l.ten,l.gvcn?person(l.gvcn).ho_ten:'',l.nhom||'',...MON.map(m=>classMonth(l,m)??''),y?.n??'',y?.avg??'',y?.y??'',l.danh_hieu||'']});
+const CH=['Lớp','GVCN','Nhóm',...MON,'Số tuần','TB tuần','Điểm năm','Danh hiệu'];
+function vThiDua(){return `<h2>Thi đua giáo viên (Phụ lục 1)</h2><p class="muted">Tháng nào Ban giám hiệu chốt chính thức cho giáo viên nào thì tháng đó tự đưa sang đây (không cần đánh dấu tay).</p>${locTo()}${table(EH,emuRows().map(r=>tr(r.map(esc))))}<h2>Thi đua lớp</h2><p class="muted">Điểm tháng, năm chỉ tính các tuần thuộc tháng đã được chốt (Đoàn TN).</p>${table(CH,classRows().map(r=>tr(r.map(esc))),has('thi_dua','bgh','quan_tri','chot_lop')?'Chưa khai báo lớp.':'Chỉ giáo viên chủ nhiệm xem được lớp của mình.')}`}
 function vBaoCao(){return `<h2>Báo cáo</h2><p class="muted">Tệp CSV mở trực tiếp bằng Excel. In hoặc lưu PDF: mở mục cần in rồi bấm In.</p><div class="actions col"><button data-csv="thang">Kết quả tháng ${S.month.slice(1)} (Excel)</button><button data-csv="nam">Tổng hợp năm học (Excel)</button><button data-csv="thidua">Thi đua giáo viên (Excel)</button><button data-csv="lop">Thi đua lớp (Excel)</button><button data-act="in">In / lưu PDF trang đang xem</button></div>`}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function csv(kind){
   let h,r;
   if(kind==='thang'){h=['Mã','Họ tên','Tổ','Trạng thái','A','B','Tổng'];r=active().map(p=>{const o=official(p.ma_vc,S.month);return [p.ma_vc,p.ho_ten,p.to_cm,stateOf(p,S.month),o?.A??'',o?.B??'',o?.total??'']})}
-  if(kind==='nam'){h=YH;r=yearRows().rows} if(kind==='thidua'){h=EH;r=emuRows()} if(kind==='lop'){h=['Lớp','GVCN','Nhóm','Số tuần','TB tuần','Điểm năm','Danh hiệu'];r=classRows()}
+  if(kind==='nam'){h=YH;r=yearRows().rows} if(kind==='thidua'){h=EH;r=emuRows()} if(kind==='lop'){h=CH;r=classRows()}
   const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
   download(`${kind}_${S.month}.csv`,'﻿'+[h,...r].map(x=>x.map(cell).join(',')).join('\r\n'),'text/csv');
 }
@@ -373,6 +402,10 @@ async function bulk(){
   if(!items.length||!confirm(`Cập nhật Gmail cho ${items.length} người?`))return;
   for(const [ma,mail] of items){const {error}=await sb.from('vien_chuc').update({email:mail}).eq('ma_vc',ma);if(error){await load();render();return toast(`${ma}: ${error.message}`,true)}}
   await load();render();toast(`Đã cập nhật ${items.length} Gmail.`);
+}
+async function chinhThuc(items){
+  for(const [m,v] of items){const {error}=await sb.rpc('chot_chinh_thuc',{m,t:S.month,v});if(error){await load();render();return toast(error.message,true)}}
+  await load();render();toast(items.length>1?`Đã chốt chính thức ${items.length} phiếu.`:'Đã lưu.');
 }
 async function capTatCa(){
   const ds=active().filter(p=>!p.email&&!D.vai.some(v=>v.ma_vc===p.ma_vc&&v.vai==='quan_tri'));
@@ -400,11 +433,11 @@ async function mkDoi(){
 }
 function vQT(){
   const chk=(t,f)=>`<input type="checkbox" data-month="${t.ma}" data-f="${f}" ${t[f]?'checked':''}>`;
-  const R={quan_tri:'Quản trị',bgh:'Ban giám hiệu',to_truong:'Tổ trưởng',to_pho:'Tổ phó',thi_dua:'Phụ trách thi đua'};
-  return `<h2>Tháng đánh giá</h2>${table(['Tháng','Có cuộc thi','Đã theo dõi thi đua','Khóa'],MON.map(m=>{const t=monthOf(m);return tr([m,chk(t,'co_cuoc_thi'),chk(t,'theo_doi_td'),chk(t,'khoa')])}))}
+  const R={quan_tri:'Quản trị',bgh:'Ban giám hiệu',to_truong:'Tổ trưởng',to_pho:'Tổ phó',thi_dua:'Phụ trách thi đua',chot_lop:'Chốt thi đua lớp (Đoàn TN)'};
+  return `<h2>Tháng đánh giá</h2>${table(['Tháng','Có cuộc thi','Khóa'],MON.map(m=>{const t=monthOf(m);return tr([m,chk(t,'co_cuoc_thi'),chk(t,'khoa')])}))}
   <h2>Phân quyền</h2><div class="grid3">${sel('rvc',D.vc.map(p=>[p.ma_vc,`${p.ho_ten} (${p.ma_vc})`]),'','id="rvc"')}${sel('rvai',Object.entries(R),'','id="rvai"')}<button class="pri" data-act="addrole">Cấp quyền</button></div>
   ${table(['Họ tên','Quyền',''],D.vai.map(v=>tr([esc(person(v.ma_vc).ho_ten),R[v.vai],v.ma_vc===S.me.ma_vc&&v.vai==='quan_tri'?'':`<button data-unrole="${v.ma_vc}|${v.vai}">Gỡ</button>`])))}
-  <h2>Cấu hình, dữ liệu</h2><label>Số tuần xét thi đua toàn trường<input id="sotuan" type="number" min="1" value="${D.cfg.so_tuan}"></label>
+  <h2>Cấu hình, dữ liệu</h2><div class="grid3"><label>Ngày bắt đầu tuần 1<input id="ngbd" type="date" value="${D.cfg.ngay_bd||''}"></label><label>Ngày kết thúc năm học<input id="ngkt" type="date" value="${D.cfg.ngay_kt||''}"></label></div><p class="muted">Thi đua lớp: tuần k bắt đầu sau tuần 1 đúng 7×(k−1) ngày; tháng của tuần tính theo ngày bắt đầu tuần. Không đổi ngày sau khi đã chốt.</p><label>Số tuần xét thi đua toàn trường<input id="sotuan" type="number" min="1" value="${D.cfg.so_tuan}"></label>
   <div class="actions"><button data-act="backup">Tải bản sao dữ liệu (.json)</button><button data-act="history">Xem nhật ký hệ thống</button></div><div id="hist"></div>`;
 }
 async function history(){const {data,error}=await sb.from('nhat_ky_he_thong').select('*').order('id',{ascending:false}).limit(100);if(error)return toast(error.message,true);
@@ -419,6 +452,8 @@ document.addEventListener('click',async e=>{
   else if(d.pick){if(!leave())return;S.dirty=false;S.pick=d.pick;S.card='chot';render();$('#left').scrollTop=0}
   else if(d.del){if(confirm('Xóa dòng nhật ký này?'))await run(sb.from('nhat_ky_thi_dua').delete().eq('id',+d.del).select(),'Đã xóa.')}
   else if(d.cap){if(confirm(`Đặt mật khẩu của ${person(d.cap).ho_ten} về 123456? Chỉ làm khi người này sẵn sàng đăng nhập và đổi mật khẩu ngay.`)){const {data,error}=await sb.rpc('cap_mat_khau',{m:d.cap});if(error)toast(error.message,true);else toast(`${d.cap}: mật khẩu là ${data}. Đăng nhập và đổi ngay.`)}}
+  else if(d.ct){const [m,v]=d.ct.split('|');await chinhThuc([[m,v==='1']])}
+  else if(d.cl){const [l,m,v]=d.cl.split('|');await chotLop(l,m,v==='1')}
   else if(d.csv)csv(d.csv);
   else if(d.unrole){const [m,v]=d.unrole.split('|');if(confirm(`Gỡ quyền của ${person(m).ho_ten}?`))await run(sb.from('vai_tro').delete().eq('ma_vc',m).eq('vai',v).select(),'Đã gỡ quyền.')}
   else if(d.act){
@@ -430,6 +465,8 @@ document.addEventListener('click',async e=>{
     if(a==='in')window.print(); if(a==='history')await history();
     if(a==='addrole'){const m=$('#rvc').value,v=$('#rvai').value;if(m&&v&&confirm(`Cấp quyền cho ${person(m).ho_ten}?`))await run(sb.from('vai_tro').upsert({ma_vc:m,vai:v}).select(),'Đã cấp quyền.')}
     if(a==='backup')download(`danhgia_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(D),'application/json');
+    if(a==='ctall'){const ds=active().filter(p=>(!S.to||p.to_cm===S.to)&&chotOf(p.ma_vc,S.month)?.da_chot&&!chotOf(p.ma_vc,S.month).chinh_thuc);if(!ds.length)return toast('Không có phiếu nào chờ chốt chính thức.');if(confirm(`Chốt chính thức ${ds.length} phiếu${S.to?' của '+S.to:' (tất cả các tổ)'}, tháng ${S.month.slice(1)}?`))await chinhThuc(ds.map(p=>[p.ma_vc,true]))}
+    if(a==='bulkT')await bulkTuan();
     if(a==='mklogin')await mkLogin(); if(a==='mkdoi')await mkDoi(); if(a==='capall')await capTatCa();
     if(a==='logout'){await sb.auth.signOut();location.reload()}
     if(a==='login'){const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)toast(error.message,true)}
@@ -448,6 +485,7 @@ document.addEventListener('change',async e=>{
   else if(d.mail)await setMail(d.mail,x.value);
   else if(d.flag)await run(sb.from('vien_chuc').update({[d.flag]:x.checked}).eq('ma_vc',d.m).select(),'Đã lưu.');
   else if(d.month){if(d.f==='khoa'&&!confirm(x.checked?'Khóa tháng? Không ai sửa được phiếu và điểm chốt.':'Mở khóa tháng?')){x.checked=!x.checked;return}await run(sb.from('thang').update({[d.f]:x.checked}).eq('ma',d.month).select(),'Đã lưu.')}
+  else if(x.id==='ngbd'||x.id==='ngkt'){if(D.cl.length&&!confirm('Đã có tuần/tháng được chốt. Đổi ngày có thể làm lệch tháng của các tuần. Vẫn đổi?')){render();return}await run(sb.from('cau_hinh').update({[x.id==='ngbd'?'ngay_bd':'ngay_kt']:x.value||null}).eq('id',1).select(),'Đã lưu.')}
   else if(x.id==='sotuan'&&+x.value>0)await run(sb.from('cau_hinh').update({so_tuan:Math.round(+x.value)}).eq('id',1).select(),'Đã lưu.');
 });
 addEventListener('beforeunload',e=>{if(S.dirty)e.preventDefault()});
