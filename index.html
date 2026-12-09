@@ -377,8 +377,8 @@ async function bulk(){
 async function capTatCa(){
   const ds=active().filter(p=>!p.email&&!D.vai.some(v=>v.ma_vc===p.ma_vc));
   if(!ds.length)return toast('Không có ai cần cấp.');
-  if(!confirm(`Cấp mật khẩu tạm cho ${ds.length} người chưa có Gmail? Ai đã được cấp trước đó sẽ bị đổi sang mật khẩu mới.`))return;
-  const r=[['Mã','Họ tên','Tổ','Mật khẩu tạm']];let loi='';
+  if(!confirm(`Đặt mật khẩu 123456 cho ${ds.length} người chưa có Gmail? Ai đã đổi mật khẩu cũng bị đặt lại. Trước khi họ đổi, người khác biết mã VC có thể đăng nhập thay.`))return;
+  const r=[['Mã','Họ tên','Tổ','Mật khẩu mặc định']];let loi='';
   for(const p of ds){const {data,error}=await sb.rpc('cap_mat_khau',{m:p.ma_vc});if(error){loi=`${p.ma_vc}: ${error.message}`;break}r.push([p.ma_vc,p.ho_ten,p.to_cm,data])}
   if(r.length>1)download('mat_khau_tam.csv','\ufeff'+r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv');
   toast(loi||`Đã cấp ${r.length-1} mật khẩu tạm.`,!!loi);
@@ -418,7 +418,7 @@ document.addEventListener('click',async e=>{
   else if(d.tab){if(!leave())return;S.dirty=false;S.tab=d.tab;render()}
   else if(d.pick){if(!leave())return;S.dirty=false;S.pick=d.pick;S.card='chot';render();$('#left').scrollTop=0}
   else if(d.del){if(confirm('Xóa dòng nhật ký này?'))await run(sb.from('nhat_ky_thi_dua').delete().eq('id',+d.del).select(),'Đã xóa.')}
-  else if(d.cap){if(confirm(`Cấp mật khẩu tạm mới cho ${person(d.cap).ho_ten}? Mật khẩu cũ (nếu có) sẽ hết hiệu lực.`)){const {data,error}=await sb.rpc('cap_mat_khau',{m:d.cap});if(error)toast(error.message,true);else prompt(`Mật khẩu tạm của ${d.cap} (chỉ hiện một lần, hãy chép lại):`,data)}}
+  else if(d.cap){if(confirm(`Đặt mật khẩu của ${person(d.cap).ho_ten} về 123456? Chỉ làm khi người này sẵn sàng đăng nhập và đổi mật khẩu ngay.`)){const {data,error}=await sb.rpc('cap_mat_khau',{m:d.cap});if(error)toast(error.message,true);else toast(`${d.cap}: mật khẩu là ${data}. Đăng nhập và đổi ngay.`)}}
   else if(d.csv)csv(d.csv);
   else if(d.unrole){const [m,v]=d.unrole.split('|');if(confirm(`Gỡ quyền của ${person(m).ho_ten}?`))await run(sb.from('vai_tro').delete().eq('ma_vc',m).eq('vai',v).select(),'Đã gỡ quyền.')}
   else if(d.act){
