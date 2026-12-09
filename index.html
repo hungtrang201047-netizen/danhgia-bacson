@@ -28,6 +28,8 @@ tr.click{cursor:pointer}tr.click:hover{background:var(--in)}.mail{width:230px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 16px;border-radius:10px;max-width:90vw;opacity:0;pointer-events:none;z-index:9}#toast.show{opacity:1}#toast.bad{background:#a8400f}
 @media(max-width:860px){main{display:block;height:auto}#left{border-right:0}header{height:auto;flex-wrap:wrap;padding:8px 12px}.kpi{grid-template-columns:repeat(2,1fr)}}
 @media print{header,#left,#tabs,.find,#toast,details,.actions{display:none!important}main{display:block;height:auto}#right{overflow:visible}.tw{overflow:visible}th,td{white-space:normal;font-size:10px;padding:2px 4px}}
+#gateBtn input{display:block;width:100%;box-sizing:border-box;margin:8px 0}#gateBtn form button{width:100%}
+.loc{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.loc select,.loc input{width:auto;flex:1;min-width:160px;margin:0}
 </style></head><body>
 <div id="gate"><h2>BẮC SƠN<br>Hệ thống quản lý đánh giá viên chức</h2><p id="gateMsg">Đang tải…</p><div id="gateBtn"></div></div>
 <div id="app" hidden><header><h1>BẮC SƠN – HỆ THỐNG QUẢN LÝ ĐÁNH GIÁ VIÊN CHỨC</h1><select id="month"></select><div id="who"></div><button data-act="logout">Đăng xuất</button></header>
@@ -170,6 +172,17 @@ function tabs(){
   if(has('quan_tri'))t.push(['qt','Quản trị']);
   return t;
 }
+// Ô tìm và lọc theo tổ: chỉ ẩn dòng của bảng đầu tiên, không đổi cách tính điểm
+function locTo(){
+  const ds=[...new Set(D.vc.filter(p=>p.dang_lam).map(p=>p.to_cm))];
+  const chon=ds.length>1?`<select id="locTo"><option value="">Tất cả tổ chuyên môn</option>${ds.map(x=>`<option ${S.to===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:'';
+  return `<div class="loc">${chon}<input class="find" placeholder="Tìm mã, họ tên…" value="${esc(S.q||'')}"></div>`;
+}
+function apLoc(){
+  const t=$('#view table'); if(!t||!$('#view .loc'))return;
+  const q=(S.q||'').toLowerCase(),to=$('#locTo')?S.to:'';
+  [...t.tBodies[0].rows].forEach(r=>r.hidden=!(r.textContent.toLowerCase().includes(q)&&(!to||r.cells[2].textContent===to)));
+}
 function render(){
   const me=S.me;
   $('#who').innerHTML=`<b>${esc(me.ho_ten)}</b><small>${esc(me.chuc_vu)} · ${esc(me.to_cm)}</small>`;
@@ -178,6 +191,7 @@ function render(){
   $('#tabs').innerHTML=tabs().map(([k,n])=>`<button class="${k===S.tab?'on':''}" data-tab="${k}">${n}</button>`).join('');
   $('#form').innerHTML=({phieu:formPhieu,chot:formChot,nk:formLog,lop:formLop}[S.card])();
   $('#view').innerHTML=({tong:vTong,ns:vNS,thang:vThang,nam:vNam,thidua:vThiDua,baocao:vBaoCao,qt:vQT}[S.tab])();
+  apLoc();
   live();
 }
 
@@ -318,7 +332,7 @@ function vTong(){
 }
 function vThang(){
   const t=S.month;
-  return `<h2>Đánh giá tháng ${t.slice(1)}</h2><input class="find" placeholder="Tìm họ tên, tổ…">`+table(['Mã','Họ tên','Tổ','Trạng thái','Tự nhận','Chính thức'],active().map(p=>{
+  return `<h2>Đánh giá tháng ${t.slice(1)}</h2>${locTo()}`+table(['Mã','Họ tên','Tổ','Trạng thái','Tự nhận','Chính thức'],active().map(p=>{
     const ph=phieuOf(p.ma_vc,t),s=ph?evalPhieu(p,ph.du_lieu,t):null,o=official(p.ma_vc,t);
     return tr([p.ma_vc,esc(p.ho_ten),esc(p.to_cm),stateOf(p,t),s?s.total:'',o?`<b>${o.total}</b>`:''],has('to_truong')&&p.doi_tuong==='Giáo viên'&&p.to_cm===S.me.to_cm?`data-pick="${p.ma_vc}" class="click"`:'')}));
 }
@@ -328,11 +342,11 @@ function yearRows(){
   return {full,rows:l.map((p,i)=>[p.ma_vc,p.ho_ten,p.to_cm,...MON.map(t=>official(p.ma_vc,t)?.total??''),r[i].n,r[i].avg??'',full?r[i].final:r[i].cls])};
 }
 const YH=['Mã','Họ tên','Tổ',...MON,'Số tháng','Bình quân','Xếp loại'];
-function vNam(){const {full,rows}=yearRows();return `<h2>Tổng hợp năm học 2026–2027</h2>${full?'':'<p class="muted">Xếp loại tạm tính: giới hạn tỉ lệ xuất sắc chỉ tính khi Ban giám hiệu tổng hợp toàn trường.</p>'}`+table(YH,rows.map(r=>tr(r.map(esc))))}
+function vNam(){const {full,rows}=yearRows();return `<h2>Tổng hợp năm học 2026–2027</h2>${full?'':'<p class="muted">Xếp loại tạm tính: giới hạn tỉ lệ xuất sắc chỉ tính khi Ban giám hiệu tổng hợp toàn trường.</p>'}${locTo()}`+table(YH,rows.map(r=>tr(r.map(esc))))}
 const EH=['Mã','Họ tên','Tổ',...MON,'HK I','HK II','Thưởng','GVCN','Cả năm','Loại'];
 const emuRows=()=>active().filter(p=>p.doi_tuong==='Giáo viên').map(p=>{const y=emuYear(p.ma_vc);return [p.ma_vc,p.ho_ten,p.to_cm,...MON.map(t=>emuMonth(p.ma_vc,t)??''),y.h1??'',y.h2??'',y.th,y.cn,y.y??'',y.loai]});
 const classRows=()=>D.lop.filter(l=>has('thi_dua','bgh','quan_tri')||l.gvcn===S.me.ma_vc).map(l=>{const y=classYear(l);return [l.ten,l.gvcn?person(l.gvcn).ho_ten:'',l.nhom||'',y?.n??'',y?.avg??'',y?.y??'',l.danh_hieu||'']});
-function vThiDua(){return `<h2>Thi đua giáo viên (Phụ lục 1)</h2><p class="muted">Chỉ tính các tháng được đánh dấu “đã theo dõi”.</p>${table(EH,emuRows().map(r=>tr(r.map(esc))))}<h2>Thi đua lớp</h2>${table(['Lớp','GVCN','Nhóm','Số tuần','TB tuần','Điểm năm','Danh hiệu'],classRows().map(r=>tr(r.map(esc))),has('thi_dua','bgh','quan_tri')?'Chưa khai báo lớp.':'Chỉ giáo viên chủ nhiệm xem được lớp của mình.')}`}
+function vThiDua(){return `<h2>Thi đua giáo viên (Phụ lục 1)</h2><p class="muted">Chỉ tính các tháng được đánh dấu “đã theo dõi”.</p>${monthOf(S.month).theo_doi_td?'':`<p class="muted">⚠️ Tháng ${S.month.slice(1)} chưa được đánh dấu “Đã theo dõi thi đua” (người quản trị đánh dấu ở thẻ Quản trị) nên cột tháng này để trống.</p>`}${locTo()}${table(EH,emuRows().map(r=>tr(r.map(esc))))}<h2>Thi đua lớp</h2>${table(['Lớp','GVCN','Nhóm','Số tuần','TB tuần','Điểm năm','Danh hiệu'],classRows().map(r=>tr(r.map(esc))),has('thi_dua','bgh','quan_tri')?'Chưa khai báo lớp.':'Chỉ giáo viên chủ nhiệm xem được lớp của mình.')}`}
 function vBaoCao(){return `<h2>Báo cáo</h2><p class="muted">Tệp CSV mở trực tiếp bằng Excel. In hoặc lưu PDF: mở mục cần in rồi bấm In.</p><div class="actions col"><button data-csv="thang">Kết quả tháng ${S.month.slice(1)} (Excel)</button><button data-csv="nam">Tổng hợp năm học (Excel)</button><button data-csv="thidua">Thi đua giáo viên (Excel)</button><button data-csv="lop">Thi đua lớp (Excel)</button><button data-act="in">In / lưu PDF trang đang xem</button></div>`}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function csv(kind){
@@ -346,8 +360,9 @@ function vNS(){
   const ed=has('quan_tri');
   return `<h2>Quản lý nhân sự</h2><input class="find" placeholder="Tìm họ tên, tổ, Gmail…">
   ${ed?'<details><summary>Dán nhiều Gmail một lần</summary><p class="muted">Mỗi dòng: mã VC rồi Gmail (chép 2 cột từ Excel được).</p><textarea id="bulk" rows="6" placeholder="VC04  tenthayco@gmail.com"></textarea><div class="actions"><button class="pri" data-act="bulk">Cập nhật Gmail</button></div></details>':''}
-  `+table(['Mã','Họ tên','Tổ','Chức vụ','Gmail','Đã đăng nhập',...(ed?['Kỷ luật','Thai sản','Đang làm']:[])],D.vc.map(p=>{const ck=f=>`<input type="checkbox" data-flag="${f}" data-m="${p.ma_vc}" ${p[f]?'checked':''}>`;
-    return tr([p.ma_vc,esc(p.ho_ten),esc(p.to_cm),esc(p.chuc_vu),ed?`<input class="mail" type="email" data-mail="${p.ma_vc}" value="${esc(p.email)}">`:esc(p.email),p.user_id?'✔':'',...(ed?[ck('ky_luat'),ck('thai_san'),ck('dang_lam')]:[])])}));
+  ${ed?'<div class="actions"><button data-act="capall">Cấp mật khẩu cho người chưa có Gmail (tải danh sách)</button></div>':''}
+  `+table(['Mã','Họ tên','Tổ','Chức vụ','Gmail','Đã đăng nhập',...(ed?['Mật khẩu']:[]),...(ed?['Kỷ luật','Thai sản','Đang làm']:[])],D.vc.map(p=>{const ck=f=>`<input type="checkbox" data-flag="${f}" data-m="${p.ma_vc}" ${p[f]?'checked':''}>`;
+    return tr([p.ma_vc,esc(p.ho_ten),esc(p.to_cm),esc(p.chuc_vu),ed?`<input class="mail" type="email" data-mail="${p.ma_vc}" value="${esc(p.email)}">`:esc(p.email),p.user_id?'✔':'',...(ed?[D.vai.some(v=>v.ma_vc===p.ma_vc)?'Chỉ Google':`<button data-cap="${p.ma_vc}">Cấp / đặt lại</button>`]:[]),...(ed?[ck('ky_luat'),ck('thai_san'),ck('dang_lam')]:[])])}));
 }
 async function setMail(m,v){v=v.trim().toLowerCase();if(v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return toast('Gmail không đúng dạng: '+v,true);return run(sb.from('vien_chuc').update({email:v||null}).eq('ma_vc',m).select(),'Đã lưu Gmail '+m)}
 async function bulk(){
@@ -358,6 +373,30 @@ async function bulk(){
   if(!items.length||!confirm(`Cập nhật Gmail cho ${items.length} người?`))return;
   for(const [ma,mail] of items){const {error}=await sb.from('vien_chuc').update({email:mail}).eq('ma_vc',ma);if(error){await load();render();return toast(`${ma}: ${error.message}`,true)}}
   await load();render();toast(`Đã cập nhật ${items.length} Gmail.`);
+}
+async function capTatCa(){
+  const ds=active().filter(p=>!p.email&&!D.vai.some(v=>v.ma_vc===p.ma_vc));
+  if(!ds.length)return toast('Không có ai cần cấp.');
+  if(!confirm(`Cấp mật khẩu tạm cho ${ds.length} người chưa có Gmail? Ai đã được cấp trước đó sẽ bị đổi sang mật khẩu mới.`))return;
+  const r=[['Mã','Họ tên','Tổ','Mật khẩu tạm']];let loi='';
+  for(const p of ds){const {data,error}=await sb.rpc('cap_mat_khau',{m:p.ma_vc});if(error){loi=`${p.ma_vc}: ${error.message}`;break}r.push([p.ma_vc,p.ho_ten,p.to_cm,data])}
+  if(r.length>1)download('mat_khau_tam.csv','\ufeff'+r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv');
+  toast(loi||`Đã cấp ${r.length-1} mật khẩu tạm.`,!!loi);
+}
+async function mkLogin(){
+  const m=$('#mkMa').value.trim().toUpperCase(),p=$('#mkPass').value.trim();
+  if(!/^VC\d{2,}$/.test(m)||!p)return toast('Nhập mã dạng VC15 và mật khẩu.',true);
+  const {error}=await sb.auth.signInWithPassword({email:m.toLowerCase()+'@mk.bacson.invalid',password:p});
+  if(error)return toast(error.status===429?'Thử quá nhiều lần. Đợi vài phút.':'Sai mã hoặc mật khẩu.',true);
+  location.reload();
+}
+async function mkDoi(){
+  const a=$('#mk1').value,b=$('#mk2').value;
+  if(a.length<8||!/[a-zA-Z]/.test(a)||!/\d/.test(a))return toast('Mật khẩu từ 8 kí tự, có cả chữ và số.',true);
+  if(a!==b)return toast('Hai lần nhập chưa giống nhau.',true);
+  const {error}=await sb.auth.updateUser({password:a});
+  if(error)return toast('Không đổi được: '+error.message,true);
+  location.reload();
 }
 function vQT(){
   const chk=(t,f)=>`<input type="checkbox" data-month="${t.ma}" data-f="${f}" ${t[f]?'checked':''}>`;
@@ -379,6 +418,7 @@ document.addEventListener('click',async e=>{
   else if(d.tab){if(!leave())return;S.dirty=false;S.tab=d.tab;render()}
   else if(d.pick){if(!leave())return;S.dirty=false;S.pick=d.pick;S.card='chot';render();$('#left').scrollTop=0}
   else if(d.del){if(confirm('Xóa dòng nhật ký này?'))await run(sb.from('nhat_ky_thi_dua').delete().eq('id',+d.del).select(),'Đã xóa.')}
+  else if(d.cap){if(confirm(`Cấp mật khẩu tạm mới cho ${person(d.cap).ho_ten}? Mật khẩu cũ (nếu có) sẽ hết hiệu lực.`)){const {data,error}=await sb.rpc('cap_mat_khau',{m:d.cap});if(error)toast(error.message,true);else prompt(`Mật khẩu tạm của ${d.cap} (chỉ hiện một lần, hãy chép lại):`,data)}}
   else if(d.csv)csv(d.csv);
   else if(d.unrole){const [m,v]=d.unrole.split('|');if(confirm(`Gỡ quyền của ${person(m).ho_ten}?`))await run(sb.from('vai_tro').delete().eq('ma_vc',m).eq('vai',v).select(),'Đã gỡ quyền.')}
   else if(d.act){
@@ -390,18 +430,20 @@ document.addEventListener('click',async e=>{
     if(a==='in')window.print(); if(a==='history')await history();
     if(a==='addrole'){const m=$('#rvc').value,v=$('#rvai').value;if(m&&v&&confirm(`Cấp quyền cho ${person(m).ho_ten}?`))await run(sb.from('vai_tro').upsert({ma_vc:m,vai:v}).select(),'Đã cấp quyền.')}
     if(a==='backup')download(`danhgia_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(D),'application/json');
+    if(a==='mklogin')await mkLogin(); if(a==='mkdoi')await mkDoi(); if(a==='capall')await capTatCa();
     if(a==='logout'){await sb.auth.signOut();location.reload()}
     if(a==='login'){const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)toast(error.message,true)}
   }
 });
 document.addEventListener('input',e=>{
-  if(e.target.classList.contains('find')){const q=e.target.value.toLowerCase();$$('#view tbody tr').forEach(r=>r.hidden=!(r.textContent+' '+($('.mail',r)?.value||'')).toLowerCase().includes(q));return}
+  if(e.target.classList.contains('find')){const q=e.target.value.toLowerCase();if($('#view .loc')){S.q=e.target.value;apLoc()}else $$('#view tbody tr').forEach(r=>r.hidden=!(r.textContent+' '+($('.mail',r)?.value||'')).toLowerCase().includes(q));return}
   if(e.target.closest('#fPhieu,#fChot')){S.dirty=true;live()}
   if(e.target.name==='ma'){const c=DM[e.target.value.trim().toUpperCase()]||DM[e.target.value.trim()];$('#maInfo').textContent=c?`${c.nhom}: ${c.nd} (${c.diem??'nhập tay'} điểm/${c.dv})`:''}
 });
 document.addEventListener('change',async e=>{
   const x=e.target,d=x.dataset;
-  if(x.id==='month'){if(!leave()){x.value=S.month;return}S.dirty=false;S.month=x.value;render()}
+  if(x.id==='locTo'){S.to=x.value;apLoc()}
+  else if(x.id==='month'){if(!leave()){x.value=S.month;return}S.dirty=false;S.month=x.value;render()}
   else if(x.id==='pick'){if(!leave()){x.value=S.pick;return}S.dirty=false;S.pick=x.value;render()}
   else if(d.mail)await setMail(d.mail,x.value);
   else if(d.flag)await run(sb.from('vien_chuc').update({[d.flag]:x.checked}).eq('ma_vc',d.m).select(),'Đã lưu.');
@@ -417,10 +459,15 @@ async function start(client){
   const gate=(msg,btn)=>{show('gate');$('#gateMsg').innerHTML=msg;$('#gateBtn').innerHTML=btn};
   try{
     const {data:{session}}=await sb.auth.getSession();
-    if(!session)return gate('Đăng nhập bằng Gmail đã đăng ký với nhà trường.','<button class="pri" data-act="login">Đăng nhập bằng Google</button>');
+    if(!session)return gate('Chọn một trong hai cách đăng nhập.',`<button class="pri" data-act="login">Đăng nhập bằng Google</button>
+      <p class="muted">hoặc dùng mã viên chức</p><form><input id="mkMa" placeholder="Mã VC, ví dụ VC15" autocomplete="username"><input id="mkPass" type="password" placeholder="Mật khẩu" autocomplete="current-password"><button class="pri" data-act="mklogin">Đăng nhập</button></form>`);
+    const {data:tk,error:loiTk}=await sb.rpc('tk_hien_tai'); if(loiTk)throw loiTk;
+    const out='<button data-act="logout">Đăng xuất</button>';
+    if(tk?.chi_google)return gate('Tài khoản có quyền quản lí: vui lòng đăng nhập bằng Google.',out);
+    if(tk?.phai_doi)return gate('Đổi mật khẩu tạm trước khi sử dụng.',`<form><input id="mk1" type="password" placeholder="Mật khẩu mới" autocomplete="new-password"><input id="mk2" type="password" placeholder="Nhập lại" autocomplete="new-password"><button class="pri" data-act="mkdoi">Đổi mật khẩu</button></form>${out}`);
     await load();
-    S.me=D.vc.find(p=>p.user_id===session.user.id&&p.dang_lam);
-    if(!S.me)return gate(`Gmail <b>${esc(session.user.email)}</b> chưa có trong danh sách. Liên hệ người quản trị.`,'<button data-act="logout">Đăng xuất</button>');
+    S.me=D.vc.find(p=>p.ma_vc===tk?.ma_vc&&p.dang_lam);
+    if(!S.me)return gate(`Tài khoản <b>${esc(session.user.email)}</b> chưa có trong danh sách. Liên hệ người quản trị.`,out);
     S.roles=D.vai.filter(v=>v.ma_vc===S.me.ma_vc).map(v=>v.vai);
     const m='T'+(new Date().getMonth()+1); if(MON.includes(m))S.month=m;
     show('app');render();
